@@ -1,0 +1,72 @@
+{% load static i18n %}
+
+<div class="modal fade" id="resumeItemModal" tabindex="-1" aria-labelledby="resumeItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+
+      {% if action == 'create' %}
+      <form 
+          hx-post="{% url 'resume_app:resume_item_crud' header_item.id %}"  
+          hx-target="#header_item_table_{{ header_item.id }}" 
+          hx-swap="beforeend">
+      {% else %}
+      <form 
+          hx-post="{% url 'resume_app:resume_item_crud' header_item.id item.id %}"  
+          hx-target="#item_{{ item.id }}" 
+          hx-swap="outerHTML">
+      {% endif %}
+      
+      {% csrf_token %}
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="resumeItemModalLabel">
+          {% if action == "create" %}{% trans "Create Resume Item" %}{% else %}{% trans "Edit Resume Item" %}{% endif %}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+
+      <div class="modal-body">
+        {{ form.content_title.label_tag }}
+        {{ form.content_title }}
+
+        {{ form.date_range.label_tag }}
+        {{ form.date_range }}
+
+        {{ form.text.label_tag }}
+        {{ form.text }}
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+        <button type="submit" class="btn btn-primary btn-sm">
+          {% if action == "create" %}{% trans "Create" %}{% else %}{% trans "Save" %}{% endif %}
+        </button>
+      </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  var modal = new bootstrap.Modal(document.getElementById('resumeItemModal'));
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    const targetId = event.detail.target.id;
+
+    if (
+      targetId === "resume_items_container" ||
+      targetId.startsWith("header_item_table_") ||
+      targetId.startsWith("item_")
+    ) {
+      const modalEl = document.querySelector('.modal.show');
+      if (modalEl) {
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) {
+          modalInstance.hide();
+        }
+      }
+    }
+  });
+</script>

@@ -1,0 +1,282 @@
+{% extends "landing_page/base.html" %}
+{% load static i18n %}
+
+
+{% block content %}
+<style>
+  .org-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .org-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+  
+  .org-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+  }
+  
+  .org-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 20px;
+    border: 1px solid #eee;
+  }
+
+  /* Applied when JS detects a square image */
+  .org-logo.round {
+    border-radius: 50%;
+  }
+
+  /* Applied when JS detects a non-square image */
+  .org-logo.rect {
+    border-radius: 8px;
+  }
+  
+  .org-info {
+    flex: 1;
+  }
+  
+  .org-name {
+    font-size: 1.5rem;
+    margin: 0 0 5px 0;
+    color: #333;
+  }
+  
+  .org-website {
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .org-body {
+    padding: 20px;
+  }
+  
+  .org-description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  .org-footer {
+    padding: 15px 20px;
+    background: #f9f9f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .org-meta {
+    font-size: 0.85rem;
+    color: #777;
+  }
+  
+  .action-button {
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .action-button:hover {
+    background: #3e8e41;
+  }
+  
+  .org-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+  }
+  
+  @media (max-width: 768px) {
+    .org-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<div id="modals"></div>
+
+<div id="both_section">
+<section id="One" class="wrapper style3">
+  <div class="inner">
+    <header class="align-center">
+      <p>{% trans "Your registered companies" %}</p>
+      <!-- <h2>{% trans "Companies & Organizations" %}</h2> -->
+    </header>
+  </div>
+</section>
+
+<section id="two" class="wrapper style2 position-relative">
+  <div style="position: absolute; top: 20px; right: 20px; z-index: 100;">
+    <ul class="actions" style="margin-bottom: 0;">
+        <li>
+          <a
+          hx-get="{% url 'feed_app:vacancies_feed' %}"
+          hx-target="#landing_block_content"
+          hx-swap="innerHTML"
+          hx-push-url="true"
+          class="button alt icon solid fa-arrow-left">
+              {% trans "Back to Vacancies" %}
+          </a>
+        </li>
+        <li><a 
+          hx-get="{% url 'feed_app:create_company' %}?action=from_company_feed"
+          hx-target="#modals"
+          hx-swap="innerHTML"
+          class="button alt icon solid fa-plus">
+          {% trans "Register Company" %}
+        </a></li>
+    </ul>
+  </div>
+
+  <div id="filter-box" class="hidden" style="margin-top: 1em;"></div>
+  <div id="modals_div"></div>
+
+  <div class="box">
+    <div class="content">
+    <div class="org-grid" id="companies_table">
+      {% for org in companies %}
+        <div class="org-card" id="org_{{ org.id }}">
+          <!-- Card Header (Logo, Name, Website) -->
+          <div class="org-header">
+            {% if org.logo %}
+              <img src="{{ org.logo.url }}" alt="{{ org.name }} logo" class="org-logo" id="orgLogo">
+            {% else %}
+              <img src="{% static 'images/img/default_company_logo.png' %}" alt="Default logo" class="org-logo" id="orgLogo">
+            {% endif %}
+            <div class="org-info">
+              <h3 class="org-name">{{ org.name }}</h3>
+              {% if org.website %}
+                <a href="{{ org.website }}" target="_blank" rel="noopener noreferrer" class="org-website">
+                  {{ org.website }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Card Body (Description) -->
+          <div class="org-body">
+            <p class="org-description">
+              {{ org.description|truncatewords:50 }}
+            </p>
+          </div>
+
+          <!-- Card Footer (Meta + Action Buttons) -->
+          <div class="org-footer">
+            <div class="org-meta">
+              {% trans "Registered by" %}: 
+              <a href="{% url 'resume_app:public_resume_view' org.profile.uuid %}">
+                {{ org.profile.full_name }}
+              </a>
+            </div>
+
+            <div class="org-actions">
+              <!-- View Details Button -->
+              <a 
+                hx-get="{% url 'feed_app:company_detail' org.uuid %}"
+                hx-target="#both_section"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                class="action-button">
+                {% trans "View Details" %}
+              </a>
+
+              {% if request.user == org.profile.user or request.user.is_staff %}  
+                <!-- Edit Button (Opens Modal) -->
+                <button 
+                  hx-get="{% url 'feed_app:edit_or_delete_company' org.uuid %}"
+                  hx-target="#modals"
+                  hx-swap="innerHTML"
+                  class="action-button edit-button">
+                  {% trans "Edit" %}
+                </button>
+
+                <!-- Delete Button (Confirmation Modal) -->
+                <button 
+                  hx-delete="{% url 'feed_app:edit_or_delete_company' org.uuid %}"
+                  hx-target="#org_{{ org.id }}"
+                  hx-swap="outerHTML"
+                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                  class="action-button delete-button">
+                  {% trans "Delete" %}
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="align-center" style="grid-column: 1 / -1;">
+          <p>{% trans "No organizations found." %}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+      {% if page_obj.paginator.count > per_page %}
+        <div class="pagination-wrapper">
+          <div class="pagination">
+            <ul class="actions">
+              {% if page_obj.has_previous %}
+                <li><a hx-get="?page={{ page_obj.previous_page_number }}&{{ querystring }}" hx-target="#org_feed_with_pagination" class="button small">&laquo;</a></li>
+              {% else %}
+                <li><span class="button small disabled">&laquo;</span></li>
+              {% endif %}
+
+              {% if 1 not in page_numbers_to_show %}
+                <li><a hx-get="?page=1&{{ querystring }}" hx-target="#org_feed_with_pagination" class="button small">1</a></li>
+                <li><span class="button small disabled">...</span></li>
+              {% endif %}
+
+              {% for num in page_numbers_to_show %}
+                {% if num == page_obj.number %}
+                  <li><span class="button small active">{{ num }}</span></li>
+                {% else %}
+                  <li><a hx-get="?page={{ num }}&{{ querystring }}" hx-target="#org_feed_with_pagination" class="button small">{{ num }}</a></li>
+                {% endif %}
+              {% endfor %}
+
+              {% if page_obj.paginator.num_pages not in page_numbers_to_show %}
+                <li><span class="button small disabled">...</span></li>
+                <li><a hx-get="?page={{ page_obj.paginator.num_pages }}&{{ querystring }}" hx-target="#org_feed_with_pagination" class="button small">{{ page_obj.paginator.num_pages }}</a></li>
+              {% endif %}
+
+              {% if page_obj.has_next %}
+                <li><a hx-get="?page={{ page_obj.next_page_number }}&{{ querystring }}" hx-target="#org_feed_with_pagination" class="button small">&raquo;</a></li>
+              {% else %}
+                <li><span class="button small disabled">&raquo;</span></li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+</div>
+
+
+<script>
+  window.addEventListener("load", function () {
+  const img = document.getElementById("orgLogo");
+  if (img.naturalWidth === img.naturalHeight) {
+    img.classList.add("round");
+  } else {
+    img.classList.add("rect");
+  }
+});
+</script>
+
+{% endblock content %}

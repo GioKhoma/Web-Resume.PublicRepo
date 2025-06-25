@@ -1,0 +1,52 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: url("{% static 'images/img/auth_background.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        font-family: sans-serif;
+        color: #333;
+        text-align: center;
+        padding: 60px 20px;
+    }
+    .verification-sent {
+        background-color: rgba(226, 226, 226, 0.92);
+        display: inline-block;
+        padding: 40px;
+        border-radius: 12px;
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+    }
+    .verification-sent h2 {
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+    .verification-sent p {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+    .verification-sent a {
+        display: inline-block;
+        margin-top: 20px;
+        background-color: #7a86f5;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .verification-sent a:hover {
+        background-color: #5f65d6;
+    }
+</style>
+{% load static i18n %}
+<div class="verification-sent">
+    <h2>{% trans "Password Reset Successful" %}</h2>
+    <p>{% trans "Your password has been successfully updated." %}</p>
+    <a href="{% url 'users:custom_auth' %}">{% trans "Go to Login" %}</a>
+</div>
+{% endblock %}

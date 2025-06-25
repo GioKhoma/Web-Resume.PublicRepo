@@ -1,0 +1,389 @@
+{% extends 'resume_app/base_1.html' %}
+{% load static i18n %}
+
+{% load resume_extras %}
+{% load socialaccount %}
+
+{% block title %}WebResume{% endblock %}
+
+
+{% block content %}
+
+  <!-- ======= Mobile nav toggle button ======= -->
+  <i class="bi bi-list mobile-nav-toggle d-xl-none position-fixed start-0 top-0 m-3"></i>
+
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="d-flex flex-column">
+      <div class="profile" id="profile_div">
+        <div id="profile_pic">
+        {% if profile.profile_photo %}
+            <img src="{{ profile.profile_photo.url }}" alt="" class="img-fluid rounded-circle">
+        {% else %}
+            <img src="{% static 'images/img/default_img.jpg' %}" alt="" class="img-fluid rounded-circle">
+        {% endif %}
+        </div>
+        <h1 class="text-light" id="profile_name"><a>{{ profile.first_name|title }} {{ profile.last_name|title }}</a></h1>
+
+
+          <!-- Follower / Following -->
+          {% include 'resume_app/sections_fragments/_follows_section.html' %}
+            
+        <div id="profile_modal"></div>
+        <div id="notification_modal"></div>
+        <div id="modals"></div>
+        <div id="language_swith_modal"></div>
+
+        <div class="social-links mt-3 text-center" id="socialss">
+          {% if profile.twitter %}
+            <a href="{{ profile.twitter }}" target="_blank" rel="noopener noreferrer" class="twitter"><i class="bx bxl-twitter"></i></a>
+          {% endif %}
+          {% if profile.facebook %}
+            <a href="{{ profile.facebook }}" target="_blank" rel="noopener noreferrer" class="facebook"><i class="bx bxl-facebook"></i></a>
+          {% endif %}
+          {% if profile.instagram %}
+            <a href="{{ profile.instagram }}" target="_blank" rel="noopener noreferrer" class="instagram"><i class="bx bxl-instagram"></i></a>
+          {% endif %}
+          {% if profile.google_plus %}
+            <a href="{{ profile.google_plus }}" target="_blank" rel="noopener noreferrer" class="google-plus"><i class="bx bxl-skype"></i></a>
+          {% endif %}
+          {% if profile.linkedin %}
+            <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+          {% endif %}
+          {% if profile.github %}
+            <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
+          {% endif %}
+      </div>
+
+      <!-- Add separator -->
+      <hr class="my-3 border-light">
+
+      <!-- Follow / Unfollow Button -->
+          <div id="follow_buttons">
+            {% if profile != request.user.profile %}
+              {% if request.user.profile in profile.followers.all %}
+                <!-- Unfollow Button -->
+                <a 
+                  hx-post="{% url 'resume_app:manage_followings' 'unfollow' profile.uuid %}" 
+                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                  hx-swap="outerHTML"
+                  hx-target="#follower_count"
+                  class="btn btn-sm btn-outline-light mt-2 w-100"
+                >
+                  <i class="bi bi-person-dash me-1"></i> {% trans "Leave Fun Club" %}
+                </a>
+              {% elif user.is_authenticated  %}
+                <!-- Follow Button -->
+                <a 
+                  hx-post="{% url 'resume_app:manage_followings' 'follow' profile.uuid %}" 
+                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                  hx-swap="outerHTML"
+                  hx-target="#follower_count"
+                  class="btn btn-sm btn-outline-light mt-2 w-100"
+                >
+                  <i class="bi bi-person-plus me-1"></i> {% trans "Join Fun Club" %}
+                </a>
+              {% endif %}
+
+              {% if user.is_authenticated %}
+                <!-- Optional: Button to go back to resume or homepage -->
+                <a 
+                  hx-get="{% url 'resume_app:public_resume_view' logged_profile.uuid %}"
+                  hx-target="#block_content"
+                  hx-swap="innerHTML"
+                  hx-push-url="true"
+                  class="btn btn-sm btn-outline-light mt-2 w-100">
+                  <i class="bi bi-arrow-left me-1"></i> {% trans "Back to Resume" %}
+                </a>
+              {% else %}
+                <a 
+                hx-get="{% url 'resume_app:auth_alert' %}"
+                hx-target="#modals"
+                hx-swap="innerHTML"
+                class="btn btn-sm btn-outline-light mt-2 w-100">
+                <i class="bi bi-person-plus me-1"></i> {% trans "Join Fun Club" %}
+              </a>
+              {% endif %}
+
+
+          {% endif %}
+          </div>
+
+    
+      {% if profile.uuid == request.user.profile.uuid %}
+            <!-- Notifications Button (unchanged) -->
+            <a 
+              hx-get="{% url 'resume_app:notifications' %}"
+              hx-target="#notification_modal"
+              hx-swap="innerHTML"
+              class="btn btn-sm btn-outline-light mt-2 w-100 owner-only">
+              <i class="bi bi-bell-fill me-1"></i> {% trans "Notifications" %}
+
+              <span 
+                hx-get="{% url 'resume_app:auto_update_notification_count' %}"
+                hx-target="#unseened"
+                hx-swap="outerHTML"
+                hx-trigger="everyy 5s"
+                >
+                  {% include 'resume_app/notifications/notification_update_cycle.html' %}
+              </span>
+            </a>
+
+            <!-- Dropdown for Profile Management -->
+          <div class="dropdown">
+            <button 
+              class="btn btn-sm btn-outline-light mt-2 w-100 dropdown-toggle" 
+              type="button" 
+              data-bs-toggle="dropdown" 
+              aria-expanded="false">
+              <i class="bi bi-person-gear me-1"></i> {% trans "Manage Profile" %}
+            </button>
+
+          <ul class="dropdown-menu w-100">
+            <li>
+              <a 
+                href="#"
+                class="dropdown-item" 
+                hx-get="{% url 'resume_app:edit_profile' %}"
+                hx-target="#profile_modal"
+                hx-swap="innerHTML">
+                <i class="bi bi-pencil-square me-1"></i> {% trans "Edit Profile" %}
+              </a>
+            </li>
+            <li>
+              <a 
+                href="#"
+                class="dropdown-item" 
+                hx-get="{% url 'resume_app:manage_sections' %}"
+                hx-target="#profile_modal"
+                hx-swap="innerHTML">
+                <i class="bi bi-gear me-1"></i> {% trans "Manage Sections" %}
+              </a>
+            </li>
+            <li>
+              <a 
+                id="toggle-view-btn"
+                href="#"
+                class="dropdown-item">
+                <i class="bi bi-eye me-1"></i> {% trans "View as HR" %}
+              </a>
+            </li>
+              {% if not request.user.socialaccount_set.all %}  <!-- Check if user has no social accounts -->
+              <li>
+                <a href="{% url 'users:account_change_password' logged_profile.uuid %}"
+                  class="dropdown-item">
+                  <i class="bi bi-key me-1"></i> {% trans "Change Password" %}
+                </a>
+              </li>
+              {% endif %}
+
+              <li>
+              <a 
+                href="#"
+                class="dropdown-item" 
+                hx-get="{% url 'resume_app:language_switch_modal' %}"
+                hx-target="#language_swith_modal"
+                hx-swap="innerHTML">
+                <i class="bi bi-translate me-1"></i> {% trans "Select Language" %}
+              </a>
+            </li>
+
+          </ul>
+          </div>
+          {% endif %}
+
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar">
+        <ul>
+          {% if sections.hero %}
+            <!-- <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-user-circle"></i> <span>Hero</span></a></li> -->
+
+          {% endif %}
+
+          <!-- {% if sections.about %}
+            <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+          {% endif %}
+
+          {% if sections.facts %}
+            <li><a href="#facts" class="nav-link scrollto"><i class="bx bx-bar-chart-alt-2"></i> <span>Facts</span></a></li>
+          {% endif %}
+
+          {% if sections.skills %}
+            <li><a href="#skills" class="nav-link scrollto"><i class="bx bx-code-alt"></i> <span>Skills</span></a></li>
+          {% endif %}
+
+          {% if sections.resume %}
+            <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+          {% endif %} -->
+
+            <!-- <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li> -->
+
+          <!-- {% if sections.services %}
+            <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>
+          {% endif %} -->
+
+          {% if profile.is_demo_profile %}
+            <h1 class="text-light"><a>{% trans "This Is Demo Profile" %}</a></h1>
+          {% endif %}
+
+          {% if sections.contact %}
+            <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>{% trans "Contact" %}</span></a></li>
+          {% endif %}
+
+
+          <li><a href="{% url 'landing_page:index' %}" class="nav-link"><i class="bx bx-home"></i> <span>{% trans "Home Page" %}</span></a></li>
+          <li><a href="{% url 'feed_app:vacancies_feed' %}" class="nav-link"><i class="bx bx-briefcase"></i> <span>{% trans "Vacancies" %}</span></a></li>
+          <li><a href="{% url 'feed_app:profiles_feed' %}" class="nav-link"><i class="bx bx-group"></i> <span>{% trans "Profiles Feed" %}</span></a></li>
+          
+            {% if user.is_authenticated %}
+              <li class="owner-only"><a href="{% url 'account_logout' %}" class="nav-link"><i class="bx bx-log-out"></i> <span>{% trans "Log Out" %}</span></a></li>
+            {% endif %}
+            
+        </ul>
+      </nav><!-- .nav-menu -->
+    </div>
+  </header><!-- End Header -->
+
+{% if sections|all_sections_disabled %}
+  <div class="text-center mt-5">
+    <h4>{% trans "No sections are enabled." %}</h4>
+    <p>{% trans "Please activate sections from the settings panel." %}</p>
+  </div>
+{% endif %}
+
+{% if sections.hero %}
+  <!-- ======= Hero Section ======= -->
+  {% include 'resume_app/sections_fragments/_hero_section.html' %}
+{% endif %}
+
+<main id="main">
+
+  {% if sections.about %}
+    <!-- ======= About Section ======= -->
+    {% include 'resume_app/sections_fragments/_about_section.html' %}
+  {% endif %}
+
+  {% if sections.facts %}
+    <!-- ======= Facts Section ======= -->
+    {% include 'resume_app/sections_fragments/_facts_section.html' %}
+  {% endif %}
+
+  {% if sections.testimonials %}
+    <!-- ======= Testimonials Section ======= -->
+    {% include 'resume_app/sections_fragments/_testimonials_section.html' %}
+  {% endif %}
+
+  {% if sections.skills %}
+    <!-- ======= Skills Section ======= -->
+    {% include 'resume_app/sections_fragments/_skills_section.html' %}
+  {% endif %}
+
+  {% if sections.resume %}
+    <!-- ======= Resume Section ======= -->
+    {% include 'resume_app/sections_fragments/_resume_section.html' %}
+  {% endif %}
+
+  {% if sections.services %}
+    <!-- ======= Services Section ======= -->
+    {% include 'resume_app/sections_fragments/_services_section.html' %}
+  {% endif %}
+
+  {% if sections.contact %}
+    <!-- ======= Contact Section ======= -->
+    {% include 'resume_app/sections_fragments/_contact_section.html' %}
+  {% endif %}
+</main>
+
+  
+  <!-- ======= Footer ======= -->
+
+  <!-- <footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; <strong><span>WebResume</span></strong>
+      </div>
+
+    </div>
+  </footer>
+   -->
+  <!-- End  Footer -->
+  
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/typed.js/typed.umd.js' %}"></script>
+  <script src="{% static 'vendor/waypoints/noframework.waypoints.js' %}"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+
+  <!-- Template Main JS File -->
+  <script src="{% static 'js/main.js' %}"></script>
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- <script>
+  $(document).ready(function() {
+      $('#emailForm').on('submit', function(event) {
+          event.preventDefault();
+
+          $.ajax({
+              url: '',  // Update with the correct URL name
+              type: 'POST',
+              data: {
+                  name: $('#name').val(),
+                  email: $('#email').val(),
+                  subject: $('#subject').val(),
+                  message: $('#message').val(),
+                  csrfmiddlewaretoken: '{{ csrf_token }}'
+              },
+              success: function(response) {
+                  if (response.status == 'success') {
+                      $('#emailForm')[0].reset();  // Reset form fields
+                      alert('Email sent successfully!');
+                  } else {
+                      alert('Failed to send email.');
+                  }
+              },
+              error: function() {
+                  alert('An error occurred.');
+              }
+          });
+      });
+  });
+  </script> -->
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("toggle-view-btn");
+    let viewingAsHR = false;
+
+    toggleBtn?.addEventListener("click", function (e) {
+      e.preventDefault();  // Prevent anchor tag default behavior
+
+      viewingAsHR = !viewingAsHR;
+
+      // Toggle visibility of all elements with the "owner-only" class
+      document.querySelectorAll(".owner-only").forEach(el => {
+        el.style.display = viewingAsHR ? "none" : "";
+      });
+
+      // Toggle button text and icon
+      toggleBtn.innerHTML = viewingAsHR
+        ? '<i class="bi bi-person me-1"></i> {% trans "Back to My View" %}'
+        : '<i class="bi bi-eye me-1"></i> View as HR';
+    });
+  });
+</script>
+
+{% endblock %}
+
+
+
+

@@ -1,0 +1,44 @@
+{% load i18n %}
+
+<div class="modal fade" id="editSectionsModal" tabindex="-1" aria-labelledby="editSectionsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+
+      <form  
+        method="post"
+        action="{% url 'resume_app:manage_sections' %}"
+      >
+        {% csrf_token %}
+        <div class="modal-body" id="manage_section_modal">
+
+          <!-- Header with explanation -->
+          <h5 class="modal-title mb-2" id="editSectionsModalLabel">
+            {% trans "Customize Sections" %}
+          </h5>
+          <p class="text-muted small mb-3">
+            {% trans "Toggle which sections are visible on your public profile." %}
+          </p>
+
+        {% for field in form.visible_fields %}
+          <div class="form-check form-switch d-flex align-items-center justify-content-start gap-2 mb-2">
+            {{ field }}
+            <label class="form-check-label mb-0" for="{{ field.id_for_label }}">
+              {{ field.label }}
+            </label>
+          </div>
+        {% endfor %}
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+          <button type="submit" class="btn btn-primary btn-sm">{% trans "Save" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  var modal = new bootstrap.Modal(document.getElementById('editSectionsModal'));
+  modal.show();
+</script>

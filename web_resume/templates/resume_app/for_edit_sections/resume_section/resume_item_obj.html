@@ -1,0 +1,26 @@
+{% load i18n %}
+
+<div class="resume-item position-relative border rounded p-3 mb-3" id="item_{{ item.id }}">
+  <h4>{{ item.content_title }}</h4>
+  <h5>{{ item.date_range }}</h5>
+  <p>{{ item.text }}</p>
+  <div class="position-absolute top-0 end-0 mt-2 me-2">
+    <a 
+      hx-get="{% url 'resume_app:resume_item_crud' header_item.id item.id %}" 
+      hx-target="#resume_modal" 
+      hx-swap="innerHTML" 
+      class="btn btn-sm btn-outline-primary me-1"
+    >
+      <i class="bi bi-pencil"></i> {% trans "Edit" %}
+    </a>
+    <a 
+      hx-delete="{% url 'resume_app:resume_item_crud' header_item.id item.id %}" 
+      hx-target="#item_{{ item.id }}" 
+      hx-swap="outerHTML" 
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      class="btn btn-sm btn-outline-danger"
+    >
+      <i class="bi bi-trash"></i> {% trans "Delete" %}
+    </a>
+  </div>
+</div>

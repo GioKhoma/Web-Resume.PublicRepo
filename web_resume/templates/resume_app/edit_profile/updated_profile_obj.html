@@ -1,0 +1,45 @@
+{% load static %}
+
+
+    <h1 class="text-light" id="profile_name"><a>{{ profile.first_name|title }} {{ profile.last_name|title }}</a></h1>
+
+    <div id="profile_pic" hx-swap-oob="true">
+        {% if profile.profile_photo %}
+            <img src="{{ profile.profile_photo.url }}" alt="" class="img-fluid rounded-circle">
+        {% else %}
+            <img src="{% static 'images/img/default_img.jpg' %}" alt="" class="img-fluid rounded-circle">
+        {% endif %}
+    </div>
+
+
+    <h1 id="profile_name2" hx-swap-oob="true">{{ profile.first_name|title }} {{ profile.last_name|title }}</h1>
+
+    <div class="social-links mt-3 text-center" id="socialss" hx-swap-oob="true">
+          {% if profile.twitter %}
+            <a href="{{ profile.twitter }}" target="_blank" rel="noopener noreferrer" class="twitter"><i class="bx bxl-twitter"></i></a>
+          {% endif %}
+          {% if profile.facebook %}
+            <a href="{{ profile.facebook }}" target="_blank" rel="noopener noreferrer" class="facebook"><i class="bx bxl-facebook"></i></a>
+          {% endif %}
+          {% if profile.instagram %}
+            <a href="{{ profile.instagram }}" target="_blank" rel="noopener noreferrer" class="instagram"><i class="bx bxl-instagram"></i></a>
+          {% endif %}
+          {% if profile.google_plus %}
+            <a href="{{ profile.google_plus }}" target="_blank" rel="noopener noreferrer" class="google-plus"><i class="bx bxl-skype"></i></a>
+          {% endif %}
+          {% if profile.linkedin %}
+            <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+          {% endif %}
+          {% if profile.github %}
+            <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
+          {% endif %}
+      </div>
+
+    <div class="col-lg-4" data-aos="fade-right" id="profile_pic2" hx-swap-oob="true">
+        {% if profile.profile_photo %}
+            <img src="{{ profile.profile_photo.url }}" class="img-fluid" alt="">
+        {% else %}
+            <img src="{% static 'images/img/default_img.jpg' %}" class="img-fluid" alt="">
+        {% endif %}
+            
+    </div>

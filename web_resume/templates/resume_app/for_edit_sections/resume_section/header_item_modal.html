@@ -1,0 +1,62 @@
+{% load static i18n %}
+
+<div class="modal fade" id="sectionModal" tabindex="-1" aria-labelledby="sectionModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      {% if action == 'create' %}
+      <form 
+        hx-post="{% url 'resume_app:header_item_crud' %}"  
+        hx-target="#header_items_container" 
+        hx-swap="beforeend">
+      {% else %}
+      <form 
+        hx-post="{% url 'resume_app:header_item_crud' header_item.id %}"  
+        hx-target="#header_item_{{ header_item.id }}" 
+        hx-swap="outerHTML">
+      {% endif %}
+        {% csrf_token %}
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="sectionModalLabel">
+            {% if action == "create" %}{% trans "Create Section" %}{% else %}{% trans "Edit Section" %}{% endif %}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+        </div>
+
+        <div class="modal-body">
+          {{ form.header_text.label_tag }}
+          {{ form.header_text }}
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            {% if action == "create" %}{% trans "Create" %}{% else %}{% trans "Save" %}{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  var modal = new bootstrap.Modal(document.getElementById('sectionModal'));
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    const targetId = event.detail.target.id;
+
+    if (
+      targetId === "header_items_container" || // for create
+      targetId.startsWith("header_item_")      // for update
+    ) {
+      const modalEl = document.querySelector('.modal.show');
+      if (modalEl) {
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) {
+          modalInstance.hide();
+        }
+      }
+    }
+  });
+</script>

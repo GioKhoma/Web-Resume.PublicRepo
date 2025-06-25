@@ -1,0 +1,73 @@
+{% load static i18n %}
+
+<!-- Follower / Following -->
+<div id="follower_count" class="d-flex justify-content-center gap-3 mt-1 text-light small">
+
+  <!-- Followers (Fun Club) -->
+  <div 
+    role="button"
+    style="text-align: center; cursor: pointer;" 
+    hx-get="{% url 'resume_app:follow_list' profile.uuid 'followers' %}" 
+    hx-target="#modals" 
+    hx-trigger="click"
+    hx-swap="innerHTML"
+  >
+    <strong>{{ profile.followers.count }}</strong><br>
+    <span>{% trans "Fun Club" %}</span>
+  </div>
+
+  <!-- Following (Minions) -->
+  <div 
+    role="button"
+    style="text-align: center; cursor: pointer;" 
+    hx-get="{% url 'resume_app:follow_list' profile.uuid 'followings' %}" 
+    hx-target="#modals" 
+    hx-trigger="click"
+    hx-swap="innerHTML"
+  >
+    <strong>{{ profile.following.count }}</strong><br>
+    <span>{% trans "Minions" %}</span>
+  </div>
+
+</div>
+
+<div id="follow_buttons" hx-swap-oob="true">
+  {% if profile != request.user.profile %}
+    {% if request.user.profile in profile.followers.all %}
+      <!-- Unfollow Button -->
+      <a 
+        hx-post="{% url 'resume_app:manage_followings' 'unfollow' profile.uuid %}" 
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        hx-swap="outerHTML"
+        hx-target="#follower_count"
+        class="btn btn-sm btn-outline-light mt-2 w-100"
+      >
+        <i class="bi bi-person-dash me-1"></i> {% trans "Leave Fun Club" %}
+      </a>
+    {% else %}
+      <!-- Follow Button -->
+      <a 
+        hx-post="{% url 'resume_app:manage_followings' 'follow' profile.uuid %}" 
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        hx-swap="outerHTML"
+        hx-target="#follower_count"
+        class="btn btn-sm btn-outline-light mt-2 w-100"
+      >
+        <i class="bi bi-person-plus me-1"></i> {% trans "Join Fun Club" %}
+      </a>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+      <!-- Optional: Button to go back to resume or homepage -->
+      <a 
+        hx-get="{% url 'resume_app:public_resume_view' logged_profile.uuid %}"
+        hx-target="#block_content"
+        hx-swap="innerHTML"
+        hx-push-url="true"
+        class="btn btn-sm btn-outline-light mt-2 w-100"
+      >
+        <i class="bi bi-arrow-left me-1"></i> {% trans "Back to Resume" %}
+      </a>
+    {% endif %}
+  {% endif %}
+</div>

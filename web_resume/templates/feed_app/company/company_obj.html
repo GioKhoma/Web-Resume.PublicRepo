@@ -1,0 +1,70 @@
+{% load static i18n %}
+
+<div class="org-card" id="org_{{ org.id }}">
+          <!-- Card Header (Logo, Name, Website) -->
+          <div class="org-header">
+            {% if org.logo %}
+              <img src="{{ org.logo.url }}" alt="{{ org.name }} logo" class="org-logo rect">
+            {% else %}
+              <img src="{% static 'images/img/default_company_logo.png' %}" alt="Default logo" class="org-logo rect">
+            {% endif %}
+            <div class="org-info">
+              <h3 class="org-name">{{ org.name }}</h3>
+              {% if org.website %}
+                <a href="{{ org.website }}" target="_blank" rel="noopener noreferrer" class="org-website">
+                  {{ org.website }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Card Body (Description) -->
+          <div class="org-body">
+            <p class="org-description">
+              {{ org.description|truncatewords:50 }}
+            </p>
+          </div>
+
+          <!-- Card Footer (Meta + Action Buttons) -->
+          <div class="org-footer">
+            <div class="org-meta">
+              {% trans "Registered by" %}: 
+              <a href="{% url 'resume_app:public_resume_view' org.profile.uuid %}">
+                {{ org.profile.full_name }}
+              </a>
+            </div>
+
+            <div class="org-actions">
+              <!-- View Details Button -->
+              <a 
+                hx-get="{% url 'feed_app:company_detail' org.uuid %}"
+                hx-target="#both_section"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                class="action-button">
+                {% trans "View Details" %}
+              </a>
+
+              {% if request.user == org.profile.user or request.user.is_staff %}  
+                <!-- Edit Button (Opens Modal) -->
+                <button 
+                  hx-get="{% url 'feed_app:edit_or_delete_company' org.uuid %}"
+                  hx-target="#modals"
+                  hx-swap="innerHTML"
+                  class="action-button edit-button">
+                  {% trans "Edit" %}
+                </button>
+
+                <!-- Delete Button (Confirmation Modal) -->
+                <button 
+                  hx-delete="{% url 'feed_app:edit_or_delete_company' org.uuid %}"
+                  hx-target="#org_{{ org.id }}"
+                  hx-swap="outerHTML"
+                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                  class="action-button delete-button">
+                  {% trans "Delete" %}
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>

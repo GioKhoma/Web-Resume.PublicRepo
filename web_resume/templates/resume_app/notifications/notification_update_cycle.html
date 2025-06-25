@@ -1,0 +1,5 @@
+{% if unseened_notifications != 0 %}
+  <span class="badge bg-danger ms-1" id="unseened">{{ unseened_notifications }}</span>
+{% else %}
+  <span id="unseened"></span>
+{% endif %}

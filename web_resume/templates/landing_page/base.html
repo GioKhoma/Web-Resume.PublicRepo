@@ -1,0 +1,303 @@
+{% load static i18n %}
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>{% block title %}WebResume{% endblock %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'landing_page/assets/css/main.css' %}">
+
+    <link rel="icon" href="{% static 'images/favicons/main_favicon.png' %}" type="image/png"> 
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <style>
+    /* Notification System */
+    .notification-container {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 99999; /* Increased from 9999 to ensure it's on top */
+        max-width: 350px;
+        width: 100%;
+    }
+
+    .notification {
+        position: relative;
+        padding: 20px 25px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        border-left: 4px solid;
+        z-index: 99999; /* Added to notification itself */
+    }
+
+    .notification.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .notification-success {
+        background-color: #f0fdf4;
+        border-color: #34d399;
+        color: #065f46;
+    }
+
+    .notification-error {
+        background-color: #fef2f2;
+        border-color: #f87171;
+        color: #991b1b;
+    }
+
+    .notification-warning {
+        background-color: #fffbeb;
+        border-color: #fbbf24;
+        color: #92400e;
+    }
+
+    .notification-info {
+        background-color: #eff6ff;
+        border-color: #60a5fa;
+        color: #1e40af;
+    }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+    }
+
+    .notification-title {
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    .notification-close {
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: inherit;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+        padding: 0;
+        margin-left: 15px;
+        font-size: 1.1rem;
+        line-height: 1;
+    }
+
+    .notification-close:hover {
+        opacity: 1;
+    }
+
+    .notification-message {
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    ul.links li.active > a {
+        color: #e2fcfa !important;
+        font-weight: bold;
+        text-decoration: underline;
+    }
+    
+</style>
+
+</head>
+<body>
+    <!-- Notification Container -->
+    <div class="notification-container">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="notification notification-{{ message.tags|default:'info' }}" id="notification-{{ forloop.counter }}">
+                <div class="notification-header">
+                    <div class="notification-title">
+                        {% if message.tags == 'success' %}Success
+                        {% elif message.tags == 'error' %}Error
+                        {% elif message.tags == 'warning' %}Warning
+                        {% else %}Info{% endif %}
+                    </div>
+                    <button class="notification-close" onclick="dismissNotification('notification-{{ forloop.counter }}')">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+                <div class="notification-message">
+                    {{ message }}
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <header id="header" 
+    {% if tab == "home_page" %}class="alt"{% endif %}>
+        <div class="logo">
+            <a href="{% url 'landing_page:index' %}"> <span>WebResume</span></a>
+        </div>
+        <a href="#menu">{% trans "Menu" %}</a>
+    </header>
+
+    <!-- Nav -->
+    <nav id="menu">
+        <ul class="links">
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'resume_app:public_resume_view' logged_profile.uuid %}">{% trans "Go To Resume" %}</a></li>
+            {% else %}
+                <li><a href="{% url 'users:custom_auth' %}">{% trans "LOG IN / SIGN UP" %}</a></li>
+            {% endif %}
+                <li class="{% if tab == 'home_page' %}active{% endif %}"><a href="{% url 'landing_page:index' %}">{% trans "Home Page" %}</a></li>
+                <li class="{% if tab == 'vacancies_feed' %}active{% endif %}"><a href="{% url 'feed_app:vacancies_feed' %}">{% trans "Vacancies" %}</a></li>
+                <li class="{% if tab == 'profile_feed' %}active{% endif %}"><a href="{% url 'feed_app:profiles_feed' %}">{% trans "Profiles Feed" %}</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'account_logout' %}" class="nav-link"><i class="bx bx-log-out"></i> <span>{% trans "Log Out" %}</span></a></li>
+            {% endif %}
+
+            <!-- Language Switcher -->
+            <li style="border-top: 1px solid rgba(255, 255, 255, 0.15); margin-top: 10px; padding-top: 10px;">
+                <form method="post" action="{% url 'landing_page:set_language' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                    <div style="text-align: center; margin-bottom: 8px; font-size: 0.95rem; color: white; opacity: 0.8;">
+                        {% trans "Select Language" %}
+                    </div>
+
+                    <div class="language-selector" style="display: flex; gap: 15px; justify-content: center; align-items: center;">
+                    <div class="6u 12u$(small)">
+                            <input type="radio" id="lang-ka" name="language" value="ka" {% if LANGUAGE_CODE == "ka" %}checked{% endif %} onchange="this.form.submit()">
+                            <label for="lang-ka">GEO</label>
+                        </div>
+                        <div class="6u 12u$(small)">
+                            <input type="radio" id="lang-en" name="language" value="en" {% if LANGUAGE_CODE == "en" %}checked{% endif %} onchange="this.form.submit()">
+                            <label for="lang-en">ENG</label>
+                        </div>
+                        <!-- <div class="6u 12u$(small)">
+                            <input type="radio" id="lang-ru" name="language" value="ru" {% if LANGUAGE_CODE == "ru" %}checked{% endif %} onchange="this.form.submit()">
+                            <label for="lang-ru">RUS</label>
+                        </div> -->
+                    </div>
+                </form>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="landing_block_content">
+    {% block content %}
+    
+    {% endblock %}
+        {% if tab != "home_page" %}
+        <div class="copyright">
+            &copy; 2025 Web Resume. All rights reserved.
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{% static 'landing_page/assets/js/jquery.min.js' %}"></script>
+    <script src="{% static 'landing_page/assets/js/jquery.scrollex.min.js' %}"></script>
+    <script src="{% static 'landing_page/assets/js/skel.min.js' %}"></script>
+    <script src="{% static 'landing_page/assets/js/util.js' %}"></script>
+    <script src="{% static 'landing_page/assets/js/main.js' %}"></script>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // Run on full page load
+    document.addEventListener('DOMContentLoaded', function() {
+        showAllNotifications();
+    });
+
+    // Run after HTMX loads part of the page
+    document.body.addEventListener('htmx:afterOnLoad', function(event) {
+        const header = event.detail.xhr.getResponseHeader("HX-Trigger");
+        if (!header) return;
+
+        let triggers;
+        try {
+            triggers = JSON.parse(header);
+        } catch {
+            return;
+        }
+
+        if (!triggers.messages) return;
+
+        let container = document.querySelector(".notification-container");
+        if (!container) {
+            container = document.createElement("div");
+            container.className = "notification-container";
+            document.body.appendChild(container);
+        }
+
+        triggers.messages.forEach((msg, index) => {
+            const id = `notification-hx-${Date.now()}-${index}`;
+            const el = document.createElement("div");
+            el.className = `notification notification-${msg.tags}`;
+            el.id = id;
+            el.innerHTML = `
+                <div class="notification-header">
+                    <div class="notification-title">${msg.tags.charAt(0).toUpperCase() + msg.tags.slice(1)}</div>
+                    <button class="notification-close" onclick="dismissNotification('${id}')">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+                <div class="notification-message">${msg.message}</div>
+            `;
+            container.appendChild(el);
+
+            setTimeout(() => el.classList.add("show"), 100 * index);
+
+            const timeoutId = setTimeout(() => {
+                dismissNotification(id);
+            }, 12000);
+
+            el.dataset.timeoutId = timeoutId;
+        });
+    });
+
+    // Function to animate messages rendered by Django template
+    function showAllNotifications() {
+        const notifications = document.querySelectorAll('.notification');
+        notifications.forEach((notification, index) => {
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100 * index);
+
+            const timeoutId = setTimeout(() => {
+                dismissNotification(notification.id);
+            }, 7000);
+
+            notification.dataset.timeoutId = timeoutId;
+        });
+    }
+
+    // Dismiss notification
+    function dismissNotification(id) {
+        const notification = document.getElementById(id);
+        if (notification) {
+            clearTimeout(notification.dataset.timeoutId);
+            notification.classList.remove('show');
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        }
+    }
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-19 04:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+#: config/settings/base.py:36
+msgid "English"
+msgstr ""
+
+#: config/settings/base.py:37
+msgid "French"
+msgstr ""
+
+#: config/settings/base.py:38
+msgid "Portuguese"
+msgstr ""
+
+#: config/settings/base.py:39
+msgid "Georgian"
+msgstr ""
+
+#: config/settings/base.py:40
+msgid "Russian"
+msgstr ""
+
+#: web_resume/templates/allauth/layouts/entrance.html:8
+#: web_resume/templates/base.html:98 web_resume/templates/users/login.html:5
+#: web_resume/templates/users/login.html:9
+#: web_resume/templates/users/login.html:31
+msgid "Sign In"
+msgstr ""
+
+#: web_resume/templates/base.html:83
+msgid "My Profile"
+msgstr ""
+
+#: web_resume/templates/base.html:87
+msgid "Sign Out"
+msgstr ""
+
+#: web_resume/templates/base.html:93
+msgid "Sign Up"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:6
+msgid "Verify your email"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:11
+#: web_resume/templates/users/email/email_confirmation_signup.html:9
+#, python-format
+msgid "Hello %(user.username)s,"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:13
+msgid "You're receiving this email because you signed up for Web Resume."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:15
+msgid "Your verification code is:"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:18
+msgid "Please enter this code on the website to complete your verification."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:19
+msgid "This code will expire in 10 minutes."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:22
+msgid "If you didn’t request this, you can safely ignore this email."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:23
+#: web_resume/templates/users/email/email_confirmation_signup.html:22
+msgid "Thanks,"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:24
+#: web_resume/templates/users/email/email_confirmation_signup.html:23
+#, python-format
+msgid "Need help? Contact us at %(support_email)s"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:6
+msgid "Confirm your email"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:11
+#, python-format
+msgid ""
+"You're receiving this email because you registered an account at "
+"%(site_name)s."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:13
+msgid "Please confirm your email address by clicking the link below:"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:19
+#, python-format
+msgid "This link will expire in %(expiration_days)s days."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:20
+msgid "If you didn't register this account, please ignore this email."
+msgstr ""
+
+#: web_resume/templates/users/login.html:19
+#, python-format
+msgid ""
+"If you have not created an account yet, then please %(link)ssign "
+"up%(end_link)s first."
+msgstr ""
+
+#: web_resume/templates/users/login.html:42
+msgid "Sign in with a passkey"
+msgstr ""
+
+#: web_resume/templates/users/login.html:47
+msgid "Send me a sign-in code"
+msgstr ""
+
+#: web_resume/users/admin.py:25
+msgid "Personal info"
+msgstr ""
+
+#: web_resume/users/admin.py:27
+msgid "Permissions"
+msgstr ""
+
+#: web_resume/users/admin.py:38
+msgid "Important dates"
+msgstr ""
+
+#: web_resume/users/apps.py:9
+msgid "Users"
+msgstr ""
+
+#: web_resume/users/forms.py:28 web_resume/users/tests/test_forms.py:35
+msgid "This email has already been taken."
+msgstr ""
+
+#: web_resume/users/models.py:30
+msgid "Name of User"
+msgstr ""
+
+#: web_resume/users/models.py:31
+msgid "email address"
+msgstr ""
+
+#: web_resume/users/tests/test_views.py:72 web_resume/users/views.py:45
+msgid "Information successfully updated"
+msgstr ""

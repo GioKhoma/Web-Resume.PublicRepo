@@ -1,0 +1,48 @@
+{% load i18n %}
+
+<section id="One" class="wrapper style3">
+  <div class="inner">
+    <header class="align-center">
+      <p>{% trans "Detail Information of" %} '{{ organization.name }}' {% trans "Company" %}</p>
+    </header>
+  </div>
+</section>
+
+<div class="organization-detail box">
+  <header class="align-center">
+    <h2>{{ organization.name }}</h2>
+  </header>
+
+  <div class="content" style="text-align: center;">
+
+    <!-- Logo -->
+    {% if organization.logo %}
+      <img src="{{ organization.logo.url }}" alt="{{ organization.name }}" style="max-width: 200px; margin-bottom: 1rem;">
+    {% endif %}
+
+    <!-- Description -->
+    <p>
+      <strong>{% trans "Description" %}:</strong><br>
+      {{ organization.description|linebreaks }}
+    </p>
+
+    <!-- Website -->
+    {% if organization.website %}
+      <p>
+        <strong>{% trans "Website" %}:</strong>
+        <a href="{{ organization.website }}" target="_blank" rel="noopener noreferrer">
+          {{ organization.website }}
+        </a>
+      </p>
+    {% endif %}
+
+    <!-- Contact Person (Profile) -->
+    {% if organization.profile %}
+      <p>
+        <strong>{% trans "Contact Person" %}:</strong>
+        {{ organization.profile.user.get_full_name }}
+      </p>
+    {% endif %}
+
+  </div>
+</div>

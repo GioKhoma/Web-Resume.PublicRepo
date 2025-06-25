@@ -1,0 +1,100 @@
+{% load static %}
+{% load static i18n %}
+
+<!-- ======= Hero Section ======= -->
+<section 
+  id="hero" 
+  class="d-flex flex-column justify-content-center align-items-center"
+  style="
+    width: 100%;
+    height: 100vh;
+    background: url('{% if profile.backgroung_photo %}{{ profile.backgroung_photo.url }}{% else %}{% static 'images/img/background_photo2.jpg' %}{% endif %}') top center / cover no-repeat fixed;"
+>
+
+  <!-- Button Group: Top Right -->
+  <div class="position-absolute top-0 end-0 me-3 mt-2 d-flex gap-2" style="z-index: 9999;">
+    <!-- Finish Editing Button -->
+    <a 
+      href="{% url 'resume_app:finish_hero_section' %}"
+      class="btn btn-success btn-sm"
+    >
+      <i class="bi bi-check-circle"></i> {% trans "Finish Editing" %}
+    </a>
+
+    <!-- Change Background Button (trigger modal or redirect) -->
+    <button 
+        hx-get="{% url 'resume_app:edit_background_photo' %}"
+        hx-target="#profile_modal"
+        hx-swap="innerHTML"
+      class="btn btn-primary btn-sm"
+      data-bs-toggle="modal"
+      data-bs-target="#editBackgroundModal"
+    >
+      <i class="bi bi-image"></i> {% trans "Change Background" %}
+    </button>
+  </div>
+
+  <!-- Hero Header -->
+  <div class="hero-container text-center" data-aos="fade-in">
+    <h1 class="mb-4">{{ profile.first_name|title }} {{ profile.last_name|title }}</h1>
+
+    <!-- Add Hero Form -->
+    <form
+      id="hero-form"
+      method="POST"
+      hx-post="{% url 'resume_app:hero_section_crud' %}"
+      hx-target="#hero"
+      hx-swap="outerHTML"
+      class="d-flex gap-2 align-items-center justify-content-center flex-wrap mb-4"
+    >
+      {% csrf_token %}
+      <div class="form-group mb-0">
+        {{ form.text }}
+      </div>
+      <button type="submit" class="btn btn-outline-primary btn-sm">{% trans "Add" %}</button>
+    </form>
+
+
+
+
+<!-- Hero Table Section -->
+<div class="bg-light border border-primary rounded-4 shadow p-4 mt-3" style="max-width: 700px; width: 90%;">
+  <h5 class="text-center text-primary mb-3">{% trans "Hero Texts" %}</h5>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-sm align-middle mb-0">
+      <thead style="background-color: #e3f2fd;">
+        <tr class="text-center text-primary">
+          <th>{% trans "Hero Text" %}</th>
+          <th style="width: 100px;">{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody id="hero-table-body">
+        {% for hero in heros %}
+          <tr id="hero_{{ hero.id }}">
+            <td>{{ hero.text }}</td>
+            <td class="text-center">
+              <button 
+                class="btn btn-outline-danger btn-sm"
+                hx-delete="{% url 'resume_app:hero_section_crud' hero.id %}"
+                hx-target="#hero_{{ hero.id }}"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                hx-swap="outerHTML"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="2" class="text-center text-muted">{% trans "No hero text added yet." %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  </div>
+
+</section>

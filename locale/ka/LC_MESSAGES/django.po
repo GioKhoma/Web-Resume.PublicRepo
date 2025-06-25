@@ -1,0 +1,1495 @@
+# Georgian translations for WebResume
+# Copyright (C) 2025 WebResume
+# This file is distributed under the same license as the WebResume package.
+# Giorgi Khomasuridze <your@email.com>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WebResume 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-21 12:45+0000\n"
+"PO-Revision-Date: 2025-06-19 12:00+0400\n"
+"Last-Translator: Giorgi Khomasuridze <your@email.com>\n"
+"Language-Team: Georgian <ka@webresume.com>\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: config/settings/base.py:43
+msgid "English"
+msgstr "ინგლისური"
+
+#: config/settings/base.py:44
+msgid "French"
+msgstr "ფრანგული"
+
+#: config/settings/base.py:45
+msgid "Portuguese"
+msgstr "პორტუგალიური"
+
+#: config/settings/base.py:46
+msgid "Georgian"
+msgstr "ქართული"
+
+#: config/settings/base.py:47
+msgid "Russian"
+msgstr "რუსული"
+
+#: web_resume/feed_app/forms.py:11
+msgid "Search by name or specialization..."
+msgstr "მოიძიეთ სახელის ან სპეციალობის მიხედვით..."
+
+#: web_resume/feed_app/forms.py:40
+msgid "Created Time"
+msgstr "პროფილის შექმნის თარიღით"
+
+#: web_resume/feed_app/forms.py:41
+msgid "Follower Count"
+msgstr "ფოლოვერების რაოდენობით"
+
+#: web_resume/feed_app/forms.py:42
+msgid "Testimonials Count"
+msgstr "რეკომენდაციების რაოდენობით"
+
+#: web_resume/feed_app/forms.py:138
+msgid "Company / Organization"
+msgstr ""
+
+#: web_resume/feed_app/forms.py:139 web_resume/feed_app/forms.py:150
+msgid "Job Title"
+msgstr "სათაური"
+
+#: web_resume/feed_app/forms.py:140
+msgid "Job Description"
+msgstr "აღწერილობა"
+
+#: web_resume/feed_app/forms.py:141
+msgid "Job Category"
+msgstr ""
+
+#: web_resume/feed_app/forms.py:142
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:28
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:25
+msgid "Location"
+msgstr "მდებარეობა"
+
+#: web_resume/feed_app/forms.py:143
+msgid "Application Deadline"
+msgstr ""
+
+#: web_resume/feed_app/forms.py:144
+msgid "Visible on Website"
+msgstr ""
+
+#: web_resume/feed_app/forms.py:145 web_resume/feed_app/forms.py:154
+msgid "Salary"
+msgstr ""
+
+#: web_resume/feed_app/forms.py:146
+msgid "Work Arrangement"
+msgstr ""
+
+#: web_resume/feed_app/forms.py:158
+msgid "Detailed job description, requirements, benefits..."
+msgstr ""
+
+#: web_resume/feed_app/models.py:56
+msgid "On-site"
+msgstr "ოფისიდან მუშაობა"
+
+#: web_resume/feed_app/models.py:57
+msgid "Remote"
+msgstr "დისტანციური"
+
+#: web_resume/feed_app/models.py:58
+msgid "Hybrid"
+msgstr "ჰიბრიდული"
+
+#: web_resume/feed_app/models.py:59
+msgid "Flexible"
+msgstr "მოხერხებული გრაფიკი"
+
+#: web_resume/feed_app/models.py:63
+msgid "Full-time"
+msgstr "სრული განაკვეთი"
+
+#: web_resume/feed_app/models.py:64
+msgid "Part-time"
+msgstr "ნახევარ განაკვეთი"
+
+#: web_resume/feed_app/models.py:65
+msgid "Contract"
+msgstr "შეთანხმებით"
+
+#: web_resume/feed_app/models.py:66
+msgid "Internship"
+msgstr "სტაჟირება"
+
+#: web_resume/feed_app/models.py:67
+msgid "Temporary"
+msgstr "დროებითი"
+
+#: web_resume/feed_app/models.py:68
+msgid "Freelance"
+msgstr "ფრილანსი"
+
+#: web_resume/landing_page/views.py:56
+#, python-format
+msgid "Language changed to %(language)s"
+msgstr "მიმდინარე ენაა %(language)s"
+
+#: web_resume/landing_page/views.py:61
+msgid "Invalid language selection"
+msgstr "არასწორი ენის არჩევანი"
+
+#: web_resume/resume_app/forms.py:13
+msgid "Delete current photo"
+msgstr "მიმდინარე სურათის წაშლა"
+
+#: web_resume/resume_app/forms.py:18 web_resume/users/forms.py:131
+msgid "Visible"
+msgstr ""
+
+#: web_resume/resume_app/forms.py:19 web_resume/users/forms.py:132
+msgid "Hidden"
+msgstr ""
+
+#: web_resume/resume_app/forms.py:27 web_resume/resume_app/forms.py:43
+#: web_resume/users/forms.py:140 web_resume/users/forms.py:152
+msgid "Profile Visibility"
+msgstr ""
+
+#: web_resume/resume_app/forms.py:38 web_resume/resume_app/forms.py:54
+#: web_resume/users/forms.py:156
+msgid "First Name"
+msgstr "სახელი"
+
+#: web_resume/resume_app/forms.py:39 web_resume/resume_app/forms.py:58
+#: web_resume/users/forms.py:159
+msgid "Last Name"
+msgstr "გვარი"
+
+#: web_resume/resume_app/forms.py:40 web_resume/users/forms.py:149
+msgid "Specialization"
+msgstr "სპეციალიზაცია"
+
+#: web_resume/resume_app/forms.py:41 web_resume/users/forms.py:150
+msgid "Status"
+msgstr "მიმდინარე სტატუსი"
+
+#: web_resume/resume_app/forms.py:42
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:24
+#: web_resume/users/forms.py:151
+msgid "Profile Photo"
+msgstr "პროფილის ფოტო"
+
+#: web_resume/resume_app/forms.py:62
+msgid "Enter Your Specialization"
+msgstr "მიუთითეთ თქვენი სპეციალობა"
+
+#: web_resume/resume_app/forms.py:66
+msgid "Select your current status"
+msgstr "მიუთითეთ თქვენი მიმდინარე სტატუსი"
+
+#: web_resume/resume_app/forms.py:122
+msgid "Hero Section"
+msgstr "ჰერო სექცია"
+
+#: web_resume/resume_app/forms.py:123
+msgid "About Section"
+msgstr "ჩემს შესახებ სექცია"
+
+#: web_resume/resume_app/forms.py:124
+msgid "Facts Section"
+msgstr "ფაქტების სექცია"
+
+#: web_resume/resume_app/forms.py:125
+msgid "Testimonials Section"
+msgstr "რეკომენდაციების სექცია"
+
+#: web_resume/resume_app/forms.py:126
+msgid "Skills Section"
+msgstr "უნარების სექცია"
+
+#: web_resume/resume_app/forms.py:127
+msgid "Resume Section"
+msgstr "რეზიუმეს სექცია"
+
+#: web_resume/resume_app/forms.py:128
+msgid "Services Section"
+msgstr "სერვისების სექცია"
+
+#: web_resume/resume_app/forms.py:196
+msgid "Write a description about your facts..."
+msgstr "დაწერეთ აღწერა თქვენი ფაქტების შესახებ..."
+
+#: web_resume/resume_app/forms.py:200
+msgid "Facts Section Description"
+msgstr "ფაქტების სექციის აღწერა"
+
+#: web_resume/resume_app/forms.py:210
+msgid "e.g. Happy Clients"
+msgstr "მაგ. ბედნიერი კლიენტები"
+
+#: web_resume/resume_app/forms.py:214
+msgid "e.g. 100"
+msgstr "მაგ. 100"
+
+#: web_resume/resume_app/forms.py:218
+msgid "Fact Title"
+msgstr "ფაქტის სათაური"
+
+#: web_resume/resume_app/forms.py:219
+msgid "Fact Number"
+msgstr "ფაქტის რიცხვი"
+
+#: web_resume/resume_app/forms.py:259
+msgid "Enter a description or header for your skills section"
+msgstr "შეიყვანეთ უნარების განყოფილების აღწერა ან სათაური"
+
+#: web_resume/resume_app/forms.py:264
+msgid "Skills Header Text"
+msgstr "უნარების სათაური"
+
+#: web_resume/resume_app/forms.py:275
+msgid "Skill name (e.g., Python)"
+msgstr "უნარის სახელი (მაგ., Python)"
+
+#: web_resume/resume_app/forms.py:279
+msgid "Skill level (1–100)"
+msgstr "უნარის დონე (1–100)"
+
+#: web_resume/resume_app/forms.py:285
+msgid "Skill Name"
+msgstr "უნარის სახელი"
+
+#: web_resume/resume_app/forms.py:286
+msgid "Skill Level"
+msgstr "უნარის დონე"
+
+#: web_resume/resume_app/forms.py:340
+msgid "Resume Section Header"
+msgstr "რეზიუმე სექციის სათაური"
+
+#: web_resume/resume_app/forms.py:351
+msgid "Section Title"
+msgstr "სექციის სათაური"
+
+#: web_resume/resume_app/forms.py:364 web_resume/resume_app/forms.py:383
+msgid "Title"
+msgstr "სათაური"
+
+#: web_resume/resume_app/forms.py:365
+msgid "Date Range"
+msgstr "თარიღების დიაპაზონი"
+
+#: web_resume/resume_app/forms.py:366
+msgid "Description"
+msgstr "აღწერილობა"
+
+#: web_resume/resume_app/forms.py:384
+msgid "Content"
+msgstr "შინაარსი"
+
+#: web_resume/resume_app/forms.py:385
+msgid "Icon"
+msgstr "ხატულა"
+
+#: web_resume/resume_app/models.py:35
+msgid "Open to work"
+msgstr "ღია ვარ ახალი სამსახურისთვის"
+
+#: web_resume/resume_app/models.py:36
+msgid "Currently working"
+msgstr "ამჟამად დასაქმებული ვარ"
+
+#: web_resume/resume_app/models.py:37
+msgid "Not looking for work"
+msgstr "ამ ეტაპზე არ ვეძებ სამსახურს"
+
+#: web_resume/resume_app/models.py:38
+msgid "Freelancing/Contracting"
+msgstr "ვმუშაობ ფრილანსერად / კონტრაქტით"
+
+#: web_resume/resume_app/models.py:39
+msgid "Student"
+msgstr "სტუდენტი"
+
+#: web_resume/resume_app/models.py:40
+msgid "Retired"
+msgstr "დასვენებაზე გასული"
+
+#: web_resume/resume_app/models.py:187
+msgid "Briefcase"
+msgstr "საქმე"
+
+#: web_resume/resume_app/models.py:188
+msgid "Checklist"
+msgstr "სავალდებულო სია"
+
+#: web_resume/resume_app/models.py:189
+msgid "Bar Chart"
+msgstr "გრაფიკი"
+
+#: web_resume/resume_app/models.py:190
+msgid "Binoculars"
+msgstr "ბინოკლი"
+
+#: web_resume/resume_app/models.py:191
+msgid "Brightness"
+msgstr "სიკაშკაშე"
+
+#: web_resume/resume_app/models.py:192
+msgid "Calendar"
+msgstr "კალენდარი"
+
+#: web_resume/resume_app/models.py:193
+msgid "People"
+msgstr "ხალხი"
+
+#: web_resume/resume_app/models.py:194
+msgid "Speedometer"
+msgstr "სპიდომეტრი"
+
+#: web_resume/resume_app/models.py:195
+msgid "Gear"
+msgstr "მექანიზმი"
+
+#: web_resume/resume_app/models.py:196
+msgid "Globe"
+msgstr "გლობუსი"
+
+#: web_resume/templates/allauth/layouts/entrance.html:8
+#: web_resume/templates/base.html:98 web_resume/templates/users/login.html:5
+#: web_resume/templates/users/login.html:9
+#: web_resume/templates/users/login.html:31
+#: web_resume/templates/users/webresume_auth.html:420
+msgid "Sign In"
+msgstr "ავტორიზაცია"
+
+#: web_resume/templates/base.html:83
+msgid "My Profile"
+msgstr "ჩემი პროფილი"
+
+#: web_resume/templates/base.html:87
+msgid "Sign Out"
+msgstr "გამოსვლა"
+
+#: web_resume/templates/base.html:93
+#: web_resume/templates/users/webresume_auth.html:377
+#: web_resume/templates/users/webresume_auth.html:447
+#: web_resume/templates/users/webresume_auth.html:480
+msgid "Sign Up"
+msgstr "რეგისტრაცია"
+
+#: web_resume/templates/feed_app/feed_pagination.html:41
+#: web_resume/templates/feed_app/following_button_obj.html:11
+#: web_resume/templates/feed_app/profiles_feed.html:275
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:49
+#: web_resume/templates/resume_app/manage_follows/follow_manage_modal_obj.html:12
+msgid "Unfollow"
+msgstr "გამოწერის გაუქმება"
+
+#: web_resume/templates/feed_app/feed_pagination.html:47
+#: web_resume/templates/feed_app/feed_pagination.html:56
+#: web_resume/templates/feed_app/following_button_obj.html:20
+#: web_resume/templates/feed_app/profiles_feed.html:281
+#: web_resume/templates/feed_app/profiles_feed.html:290
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:58
+#: web_resume/templates/resume_app/manage_follows/follow_manage_modal_obj.html:21
+msgid "Follow"
+msgstr "გამოწერა"
+
+#: web_resume/templates/feed_app/feed_pagination.html:59
+#: web_resume/templates/feed_app/profiles_feed.html:293
+msgid "Profile"
+msgstr "პროფილი"
+
+#: web_resume/templates/feed_app/feed_pagination.html:71
+#: web_resume/templates/feed_app/profiles_feed.html:305
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:19
+#: web_resume/templates/resume_app/index.html:231
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:16
+msgid "Contact"
+msgstr "დაკავშირება"
+
+#: web_resume/templates/feed_app/feed_pagination.html:77
+#: web_resume/templates/feed_app/profiles_feed.html:311
+msgid "Make Testimonials"
+msgstr "რეკომენდაციის გაცემა"
+
+#: web_resume/templates/feed_app/filter_container_disable.html:13
+#: web_resume/templates/feed_app/filter_container_enable.html:43
+#: web_resume/templates/feed_app/profiles_feed.html:224
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:105
+msgid "Filters"
+msgstr "ფილტრაცია"
+
+#: web_resume/templates/feed_app/filter_container_enable.html:14
+msgid "Filter by Status:"
+msgstr "ფილტრაცია სტატუსის მიხედვით:"
+
+#: web_resume/templates/feed_app/filter_container_enable.html:20
+msgid "Sort By:"
+msgstr "სორტირება:"
+
+#: web_resume/templates/feed_app/login_required_modal.html:148
+msgid "Login Required"
+msgstr "საჭიროა ავტორიზაცია"
+
+#: web_resume/templates/feed_app/login_required_modal.html:154
+msgid "You need to be logged in to perform this action."
+msgstr "ამ ქმედების შესრულებისთვის საჭიროა ავტორიზაცია."
+
+#: web_resume/templates/feed_app/login_required_modal.html:155
+msgid "Please sign in or register to continue using this feature."
+msgstr "გთხოვთ, გაიარეთ ავტორიზაცია ან დარეგისტრირდით ქმედების გასაგრძელებლად."
+
+#: web_resume/templates/feed_app/login_required_modal.html:159
+msgid "Log In / Sign Up"
+msgstr "შესვლა / რეგისტრაცია"
+
+#: web_resume/templates/feed_app/profiles_feed.html:157
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:28
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:14
+#: web_resume/templates/landing_page/index.html:160
+msgid "Menu"
+msgstr "მენიუ"
+
+#: web_resume/templates/feed_app/profiles_feed.html:163
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:34
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:20
+#: web_resume/templates/landing_page/index.html:167
+msgid "Go To Resume"
+msgstr "რეზიუმეზე გადასვლა"
+
+#: web_resume/templates/feed_app/profiles_feed.html:164
+#: web_resume/templates/feed_app/profiles_feed.html:170
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:35
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:40
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:21
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:26
+#: web_resume/templates/resume_app/index.html:235
+msgid "Home Page"
+msgstr "მთავარი გვერდი"
+
+#: web_resume/templates/feed_app/profiles_feed.html:165
+#: web_resume/templates/feed_app/profiles_feed.html:171
+#: web_resume/templates/landing_page/index.html:168
+#: web_resume/templates/landing_page/index.html:173
+#: web_resume/templates/resume_app/index.html:236
+msgid "Vacancies"
+msgstr "ვაკანსიები"
+
+#: web_resume/templates/feed_app/profiles_feed.html:166
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:37
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:23
+#: web_resume/templates/landing_page/index.html:170
+#: web_resume/templates/resume_app/index.html:240
+msgid "Log Out"
+msgstr "გამოსვლა"
+
+#: web_resume/templates/feed_app/profiles_feed.html:169
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:39
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:25
+#: web_resume/templates/landing_page/index.html:172
+msgid "LOG IN / SIGN UP"
+msgstr "შესვლა / რეგისტრაცია"
+
+#: web_resume/templates/feed_app/profiles_feed.html:180
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:50
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:36
+#: web_resume/templates/landing_page/index.html:184
+#: web_resume/templates/resume_app/edit_profile/switch_language_modal.html:66
+#: web_resume/templates/resume_app/index.html:187
+msgid "Select Language"
+msgstr "აირჩიეთ ენა"
+
+#: web_resume/templates/feed_app/profiles_feed.html:205
+msgid "Discover unique talents and skills"
+msgstr "აღმოაჩინე უნიკალური ტალანტები, უნიკალური უნარებით"
+
+#: web_resume/templates/feed_app/profiles_feed.html:206
+msgid "Create. Connect. Grow."
+msgstr "შექმენი. დაუკავშირდი. განვითარდი."
+
+#: web_resume/templates/feed_app/profiles_feed.html:235
+msgid "See who's joined WebResume"
+msgstr "იხილეთ, ვინ შეუერთდა WebResume-ს"
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:36
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:41
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:22
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:27
+#: web_resume/templates/landing_page/index.html:169
+#: web_resume/templates/landing_page/index.html:174
+#: web_resume/templates/resume_app/index.html:237
+msgid "Profiles Feed"
+msgstr "ყველა პროფილი"
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:75
+msgid "Post your job opportunity"
+msgstr ""
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:76
+msgid "Hire. Connect. Grow."
+msgstr "დაასაქმე. დაუკავშირდი. განვითარდი."
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:87
+msgid "Create New Vacancy"
+msgstr "შექმენი ახალი ვაკანსია"
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:91
+msgid "Back To Vacancies"
+msgstr "ვაკანსიებზე დაბრუნება"
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:169
+msgid "How to apply"
+msgstr ""
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:171
+msgid "How to apply (email, link, or instructions)"
+msgstr ""
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:198
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:75
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:83
+msgid "Post Vacancy"
+msgstr "დაამატე ვაკანსია"
+
+#: web_resume/templates/feed_app/vacancy/add_vacancy_page.html:199
+msgid "Reset Form"
+msgstr ""
+
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:63
+msgid "Find your next career opportunity"
+msgstr "იპოვე შენი შემდეგი კარიერული საფეხური"
+
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:64
+msgid "Explore. Apply. Succeed."
+msgstr "აღმოაჩინე. წარადგინე თავი. მიაღწიე წარმატებას."
+
+#: web_resume/templates/feed_app/vacancy/vacancy_feed_page.html:119
+msgid "Explore career opportunities on WebResume"
+msgstr "გაეცანი კარიერულ შესაძლებლობებს WebResume-ზე"
+
+#: web_resume/templates/landing_page/index.html:213
+msgid "Create and customize your online resume with your unique link"
+msgstr "შექმენით და დაარედაქტირეთ თქვენი ონლაინ რეზიუმე უნიკალური ბმულით"
+
+#: web_resume/templates/landing_page/index.html:214
+msgid "Build Your WebResume"
+msgstr "ააგეთ თქვენი ვებ-რეზიუმე"
+
+#: web_resume/templates/landing_page/index.html:223
+msgid "Forget PDF files — share your profile directly with HR and recruiters"
+msgstr ""
+"დაივიწყეთ PDF ფაილები - გაუზიარეთ თქვენი ვებ-რეზიუმეს პროფილი პირდაპირ HR-ს "
+"და რეკრუტერებს"
+
+#: web_resume/templates/landing_page/index.html:224
+msgid "Share Your Story"
+msgstr "გაზიარეთ თქვენი ისტორია"
+
+#: web_resume/templates/landing_page/index.html:233
+msgid "Receive testimonials from others and control their visibility"
+msgstr "მიიღეთ რეკომენდაციები სხვებისგან და აკონტროლეთ მათი ხილვადობა"
+
+#: web_resume/templates/landing_page/index.html:234
+msgid "Build Credibility"
+msgstr "დაამყარეთ ნდობა"
+
+#: web_resume/templates/landing_page/index.html:243
+msgid "Follow other users, explore profiles, and grow your network"
+msgstr ""
+"გამოიწერეთ სხვა მომხმარებლები, გაეცანით პროფილებს და გააღრმავეთ თქვენი "
+"ურთიერთობები"
+
+#: web_resume/templates/landing_page/index.html:244
+msgid "Connect & Discover"
+msgstr "დაუკავშირდით და აღმოაჩინეთ"
+
+#: web_resume/templates/landing_page/index.html:253
+msgid ""
+"Explore job openings or let companies find you by marking your profile as "
+"open to work"
+msgstr ""
+"გაეცანით სამუშაო შეთავაზებებს / მონიშნეთ თქვენი პროფილი როგორც ხელმისაწვდომი "
+"სამუშაოდ"
+
+#: web_resume/templates/landing_page/index.html:254
+msgid "Opportunities Await"
+msgstr "შესაძლებლობები გელოდებათ"
+
+#: web_resume/templates/landing_page/index.html:270
+msgid "Your Professional Brand"
+msgstr "თქვენი პროფესიული ბრენდი"
+
+#: web_resume/templates/landing_page/index.html:271
+msgid "Custom Resume Editor"
+msgstr "რეზიუმეს რედაქტორი"
+
+#: web_resume/templates/landing_page/index.html:273
+msgid ""
+"Create sections like About, Skills, Services, and Contact with complete "
+"control over visibility and layout."
+msgstr ""
+"შექმენით სექციები როგორიცაა ჩემ შესახებ, უნარები, სერვისები, კონტაქტი სრული "
+"კონტროლით ხილვადობაზე და განლაგებაზე."
+
+#: web_resume/templates/landing_page/index.html:274
+msgid "Start Building"
+msgstr "შექმენი ახალავე"
+
+#: web_resume/templates/landing_page/index.html:284
+msgid "More Than a Resume"
+msgstr "უფრო მეტი ვიდრე რეზიუმე"
+
+#: web_resume/templates/landing_page/index.html:285
+msgid "Social Profile & Feed"
+msgstr "ყველა პროფილი ერთად"
+
+#: web_resume/templates/landing_page/index.html:287
+msgid ""
+"Follow other professionals, see who viewed your profile, and discover talent "
+"through our searchable feed."
+msgstr ""
+"გამოიწერეთ სხვა პროფესიონალები, აღმოაჩინეთ ნიჭიერი ადამიანები, გაზარდეთ "
+"სანაცნობო წრე ჩვენი პლათფორმის მეშვეობით."
+
+#: web_resume/templates/landing_page/index.html:288
+msgid "Explore Profiles"
+msgstr "პროფილების აღმოჩენა"
+
+#: web_resume/templates/landing_page/index.html:301
+msgid "What people are saying about WebResume"
+msgstr "რას ამბობს ხალხი WebResume-ს შესახებ"
+
+#: web_resume/templates/landing_page/index.html:302
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_header_form.html:12
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_header_obj.html:5
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_start_edit.html:19
+#: web_resume/templates/resume_app/sections_fragments/_testimonials_section.html:37
+msgid "Testimonials"
+msgstr "რეკომენდაციები"
+
+#: web_resume/templates/landing_page/index.html:306
+msgid ""
+"WebResume helped me land 3 interviews in one week — no more sending PDFs!"
+msgstr ""
+"WebResume-ის დახმარებით ერთ კვირაში 3 გასაუბრებაზე მოვხვდი — აღარ მჭირდება "
+"PDF ფაილები!"
+
+#: web_resume/templates/landing_page/index.html:307
+msgid "Elene G., Frontend Developer"
+msgstr "ელენე გ., ფრონტენდ დეველოპერი"
+
+#: web_resume/templates/landing_page/index.html:310
+msgid "I found my next hire just by searching the profiles feed. Super easy!"
+msgstr "ახალი თანამშრომელი უბრალოდ პროფილების ძიებით ვიპოვე. ძალიან მარტივია!"
+
+#: web_resume/templates/landing_page/index.html:311
+msgid "Nika M., Startup Founder"
+msgstr "ნიკა მ., სტარტაპის დამფუძნებელი"
+
+#: web_resume/templates/landing_page/index.html:473
+msgid "Explore what you can build with WebResume"
+msgstr "გაეცანით რისი შექმნა შეგიძლიათ ვებ-რეზიუმესთან ერთად"
+
+#: web_resume/templates/landing_page/index.html:474
+msgid "Live Resume Examples"
+msgstr "რეზიუმეების ცოცხალი მაგალითები"
+
+#: web_resume/templates/landing_page/index.html:496
+msgid "View Resume"
+msgstr "რეზიუმეს ნახვა"
+
+#: web_resume/templates/resume_app/edit_profile/edit_profile_modal.html:8
+#: web_resume/templates/resume_app/index.html:150
+msgid "Edit Profile"
+msgstr "პროფილის რედაქტირება"
+
+#: web_resume/templates/resume_app/edit_profile/edit_profile_modal.html:9
+#: web_resume/templates/resume_app/edit_profile/edit_profile_modal.html:85
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_item_modal.html:8
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_item_modal.html:33
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/edit_background_photo_modal.html:9
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/edit_background_photo_modal.html:34
+#: web_resume/templates/resume_app/for_edit_sections/manage_sections/manage_section_modal.html:33
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/header_item_modal.html:23
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/header_item_modal.html:32
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/item_modal.html:25
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/item_modal.html:40
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_modal.html:23
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_modal.html:42
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_modal.html:14
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_modal.html:38
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:18
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:38
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:15
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:72
+#: web_resume/templates/resume_app/notifications/notifications_modal.html:79
+msgid "Close"
+msgstr "დახურვა"
+
+#: web_resume/templates/resume_app/edit_profile/edit_profile_modal.html:37
+msgid "Current photo"
+msgstr "მიმდინარე სურათი"
+
+#: web_resume/templates/resume_app/edit_profile/edit_profile_modal.html:48
+#: web_resume/templates/users/second_step.html:89
+msgid ""
+"If you set your profile as hidden, it will not appear in the public profile "
+"feed. Employers and other users won't be able to find you. This may reduce "
+"your chances of being contacted."
+msgstr ""
+
+#: web_resume/templates/resume_app/edit_profile/edit_profile_modal.html:86
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/edit_background_photo_modal.html:35
+msgid "Save Changes"
+msgstr "ცვლილებების შენახვა"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:10
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:11
+msgid "Edit About Section"
+msgstr "განყოფილების რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:16
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:19
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:17
+msgid "About"
+msgstr "ჩემს შესახებ"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:34
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:38
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:35
+msgid "Birthday:"
+msgstr "დაბადების თარიღი:"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:35
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:42
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:36
+msgid "Degree:"
+msgstr "განათლება:"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:36
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:46
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:37
+msgid "Hobbies:"
+msgstr "ჰობი:"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:41
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:54
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:42
+msgid "Age:"
+msgstr "ასაკი:"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:42
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:58
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:43
+msgid "Languages:"
+msgstr "ენები:"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_finished.html:43
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:62
+#: web_resume/templates/resume_app/sections_fragments/_about_section.html:44
+msgid "Life Motto:"
+msgstr "ცხოვრების დევიზი:"
+
+#: web_resume/templates/resume_app/for_edit_sections/about_section/about_section_form.html:13
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:15
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/starting_edit.html:12
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:21
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:11
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_start_edit.html:11
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:13
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_start_edit.html:12
+msgid "Finish Editing"
+msgstr "რედაქტირების დასრულება"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:34
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:31
+msgid "Email"
+msgstr "ელფოსტა"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:36
+msgid "This email is used"
+msgstr "ეს ელფოსტა გამოიყენება"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:36
+msgid "only to receive messages"
+msgstr "მხოლოდ შეტყობინებების მისაღებად"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:39
+msgid ""
+"You are currently logged in with this email and must continue using it to "
+"sign in:"
+msgstr ""
+"ავტორიზებული ხართ მოცემული მეილით და ავტორიზაციას გაივლით კვლავ მოცემული "
+"მეილით:"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:46
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:37
+msgid "Call"
+msgstr "ტელეფონი"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:66
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:55
+msgid "Your Name"
+msgstr "თქვენი სახელი"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:70
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:59
+msgid "Your Email"
+msgstr "თქვენი ელფოსტა"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:75
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:64
+msgid "Subject"
+msgstr "თემა"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:79
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:68
+msgid "Message"
+msgstr "შეტყობინება"
+
+#: web_resume/templates/resume_app/for_edit_sections/contact_section/contact_section_form.html:84
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:73
+msgid "Send Message"
+msgstr "შეტყობინების გაგზავნა"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_desc_edit_form.html:13
+#: web_resume/templates/resume_app/for_edit_sections/manage_sections/manage_section_modal.html:34
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/header_item_modal.html:34
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/item_modal.html:42
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_text_form.html:27
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_header_text_form.html:26
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_modal.html:44
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_header_edit_form.html:15
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_header_form.html:27
+msgid "Save"
+msgstr "შენახვა"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_desc_edit_form.html:20
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_text_form.html:37
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_header_text_form.html:36
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_header_edit_form.html:23
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_header_form.html:37
+msgid "Cancel"
+msgstr "გაუქმება"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_desc_obj.html:9
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/starting_edit.html:25
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_header_obj.html:10
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:27
+msgid "Edit Description"
+msgstr "აღწერის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_item_modal.html:7
+msgid "Add New Fact"
+msgstr "ახალი ფაქტის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_item_modal.html:34
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_modal.html:39
+msgid "Submit"
+msgstr "დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_item_obj.html:15
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/starting_edit.html:54
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_item_obj.html:13
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_item_obj.html:14
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:58
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:85
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_obj.html:13
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_obj.html:19
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:64
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:99
+msgid "Edit"
+msgstr "რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_item_obj.html:23
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/starting_edit.html:62
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_item_obj.html:22
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_item_obj.html:23
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:67
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:94
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_obj.html:22
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_obj.html:27
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:72
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:107
+msgid "Delete"
+msgstr "წაშლა"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_section_finished.html:11
+#: web_resume/templates/resume_app/sections_fragments/_facts_section.html:10
+msgid "Edit Facts Section"
+msgstr "ფაქტების სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_section_finished.html:17
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/starting_edit.html:17
+#: web_resume/templates/resume_app/sections_fragments/_facts_section.html:16
+msgid "Facts"
+msgstr "ფაქტები"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_section_finished.html:33
+#: web_resume/templates/resume_app/sections_fragments/_facts_section.html:33
+msgid "You can have 4 objects like this:"
+msgstr "თქვენ შეგიძლიათ გქონდეთ 4 მსგავსი ობიექტი:"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/fact_section_finished.html:37
+#: web_resume/templates/resume_app/sections_fragments/_facts_section.html:37
+msgid "Projects"
+msgstr "პროექტები"
+
+#: web_resume/templates/resume_app/for_edit_sections/fact_section/starting_edit.html:37
+msgid "Add Fact"
+msgstr "ფაქტის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/edit_background_photo_modal.html:8
+msgid "Edit Background Photo"
+msgstr "ფონის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/edit_background_photo_modal.html:25
+msgid "Current background"
+msgstr "მიმდინარე ფონი"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:33
+msgid "Change Background"
+msgstr "ფონის შეცვლა"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:54
+msgid "Add"
+msgstr "დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:62
+msgid "Hero Texts"
+msgstr "ჰეროს ტექსტები"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:68
+msgid "Hero Text"
+msgstr "ჰეროს ტექსტი"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:69
+msgid "Action"
+msgstr "ქმედებები"
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_crud.html:90
+msgid "No hero text added yet."
+msgstr "ჰეროს ტექსტი ჯერ არ დამატებულა."
+
+#: web_resume/templates/resume_app/for_edit_sections/hero_section/hero_section_finished.html:9
+#: web_resume/templates/resume_app/sections_fragments/_hero_section.html:19
+msgid "Edit Hero Section"
+msgstr "ჰერო სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/manage_sections/manage_section_modal.html:16
+msgid "Customize Sections"
+msgstr "სექციების მართვა"
+
+#: web_resume/templates/resume_app/for_edit_sections/manage_sections/manage_section_modal.html:19
+msgid "Toggle which sections are visible on your public profile."
+msgstr "აირჩიე რომელი სექცია გსურს, რომ გამოჩნდეს შენს პროფილზე."
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/header_item_modal.html:21
+msgid "Create Section"
+msgstr "სექციის შექმნა"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/header_item_modal.html:21
+msgid "Edit Section"
+msgstr "სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/header_item_modal.html:34
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/item_modal.html:42
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_modal.html:44
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:41
+msgid "Create"
+msgstr "შექმნა"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/item_modal.html:23
+msgid "Create Resume Item"
+msgstr "რეზიუმეს ელემენტის შექმნა"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/item_modal.html:23
+msgid "Edit Resume Item"
+msgstr "რეზიუმეს ელემენტის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_item_obj.html:62
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:107
+msgid "Add Item"
+msgstr "ელემენტის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_text_form.html:13
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_text_obj.html:5
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:17
+#: web_resume/templates/resume_app/sections_fragments/_resume_section.html:16
+msgid "Resume"
+msgstr "რეზიუმე"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_header_text_obj.html:15
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:27
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_header_text_obj.html:15
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_start_edit.html:28
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_header_obj.html:15
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_start_edit.html:29
+msgid "Edit Header Text"
+msgstr "სათაურის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:35
+msgid "Sections"
+msgstr "სექციები"
+
+#: web_resume/templates/resume_app/for_edit_sections/resume_section/resume_start_edit.html:42
+msgid "Add Section"
+msgstr "სექციის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_finished.html:11
+#: web_resume/templates/resume_app/sections_fragments/_services_section.html:11
+msgid "Edit Services Section"
+msgstr "სერვისების სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_finished.html:17
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_header_text_form.html:12
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_header_text_obj.html:5
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_start_edit.html:18
+#: web_resume/templates/resume_app/sections_fragments/_services_section.html:16
+msgid "Services"
+msgstr "სერვისები"
+
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_modal.html:21
+msgid "Create Service"
+msgstr "სერვისის შექმნა"
+
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_item_modal.html:21
+msgid "Edit Service"
+msgstr "სერვისის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_start_edit.html:39
+msgid "My Services"
+msgstr "ჩემი სერვისები"
+
+#: web_resume/templates/resume_app/for_edit_sections/service_section/service_start_edit.html:48
+msgid "Add Service"
+msgstr "სერვისის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_modal.html:9
+msgid "Add New Skill"
+msgstr "ახალი უნარის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_item_modal.html:11
+msgid "Edit Skill"
+msgstr "უნარის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_finished.html:10
+#: web_resume/templates/resume_app/sections_fragments/_skills_section.html:11
+msgid "Edit Skills Section"
+msgstr "უნარების სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_finished.html:15
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:19
+#: web_resume/templates/resume_app/sections_fragments/_skills_section.html:17
+msgid "Skills"
+msgstr "უნარები"
+
+#: web_resume/templates/resume_app/for_edit_sections/skills_section/skill_section_start_edit.html:41
+msgid "Add Skill"
+msgstr "ახალი უნარის დამატება"
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_header_form.html:18
+msgid "Write header text..."
+msgstr "შეიყვანეთ სათაურის ტექსტი..."
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_item_obj.html:60
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_start_edit.html:95
+#: web_resume/templates/resume_app/notifications/accepted_testimonial_obj.html:23
+#: web_resume/templates/resume_app/sections_fragments/_testimonials_section.html:60
+msgid "View Profile"
+msgstr "პროფილის ნახვა"
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_item_obj.html:63
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_start_edit.html:98
+msgid "This item has no creator. It’s recommended to delete it."
+msgstr "ეს ელემენტი არ არის დაკავშირებული ავტორთან. რეკომენდებულია მისი წაშლა."
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:16
+#, python-format
+msgid "Create Testimonial For %(name)s"
+msgstr "%(name)s-ისთვის რეკომენდაციის შექმნა"
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:23
+msgid "Your Full Name"
+msgstr "თქვენი სრული სახელი"
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:27
+#: web_resume/users/forms.py:162
+msgid "Your Specialization"
+msgstr "შეიყვანეთ თქვენი სპეციალიზაცია"
+
+#: web_resume/templates/resume_app/for_edit_sections/testimonials_section/testimonials_modal.html:31
+msgid "Testimonial Text"
+msgstr "სარეკომენდაციო ტექსტი"
+
+#: web_resume/templates/resume_app/index.html:73
+#: web_resume/templates/resume_app/manage_follows/following_obj.html:45
+msgid "Leave Fun Club"
+msgstr "ფან კლუბის დატოვება"
+
+#: web_resume/templates/resume_app/index.html:84
+#: web_resume/templates/resume_app/index.html:104
+#: web_resume/templates/resume_app/manage_follows/following_obj.html:56
+msgid "Join Fun Club"
+msgstr "გაწევრიანდი ფან კლუბში"
+
+#: web_resume/templates/resume_app/index.html:96
+#: web_resume/templates/resume_app/manage_follows/following_obj.html:69
+msgid "Back to Resume"
+msgstr "რეზიუმეზე დაბრუნება"
+
+#: web_resume/templates/resume_app/index.html:120
+msgid "Notifications"
+msgstr "შეტყობინებები"
+
+#: web_resume/templates/resume_app/index.html:139
+msgid "Manage Profile"
+msgstr "პროფილის მართვა"
+
+#: web_resume/templates/resume_app/index.html:160
+msgid "Manage Sections"
+msgstr "სექციების მართვა"
+
+#: web_resume/templates/resume_app/index.html:168
+msgid "View as HR"
+msgstr "ნახვა როგორც HR"
+
+#: web_resume/templates/resume_app/index.html:175
+#: web_resume/templates/users/change_password_page.html:81
+msgid "Change Password"
+msgstr "პაროლის შეცვლა"
+
+#: web_resume/templates/resume_app/index.html:227
+msgid "This Is Demo Profile"
+msgstr "ეს არის დემო პროფილი"
+
+#: web_resume/templates/resume_app/index.html:250
+msgid "No sections are enabled."
+msgstr "სექციები არ არის აქტიური."
+
+#: web_resume/templates/resume_app/index.html:251
+msgid "Please activate sections from the settings panel."
+msgstr "გთხოვთ, ჩართეთ სექციები პარამეტრების პანელიდან."
+
+#: web_resume/templates/resume_app/index.html:379
+msgid "Back to My View"
+msgstr "ჩემს ხედზე დაბრუნება"
+
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:10
+msgid "Fun Club Members"
+msgstr "ფან კლუბის წევრები"
+
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:12
+#: web_resume/templates/resume_app/manage_follows/follow_manage_modal_obj.html:53
+#: web_resume/templates/resume_app/manage_follows/following_obj.html:29
+#: web_resume/templates/resume_app/sections_fragments/_follows_section.html:28
+msgid "Minions"
+msgstr "მინიონები"
+
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:26
+#, fuzzy
+#| msgid "Edit Profile"
+msgid "Default Profile"
+msgstr "პროფილის რედაქტირება"
+
+#: web_resume/templates/resume_app/manage_follows/follow_list.html:67
+msgid "No members found."
+msgstr "წევრები ვერ მოიძებნა."
+
+#: web_resume/templates/resume_app/manage_follows/follow_manage_modal_obj.html:40
+#: web_resume/templates/resume_app/manage_follows/following_obj.html:16
+#: web_resume/templates/resume_app/sections_fragments/_follows_section.html:15
+msgid "Fun Club"
+msgstr "ფან კლუბი"
+
+#: web_resume/templates/resume_app/notifications/notifications_modal.html:10
+msgid "Your Notifications"
+msgstr "შენი შეტყობინებები"
+
+#: web_resume/templates/resume_app/notifications/notifications_modal.html:45
+msgid "Accept"
+msgstr "მიღება"
+
+#: web_resume/templates/resume_app/notifications/notifications_modal.html:53
+msgid "Decline"
+msgstr "უარყოფა"
+
+#: web_resume/templates/resume_app/sections_fragments/_contact_section.html:10
+msgid "Edit Contact Section"
+msgstr "კონტაქტ სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/sections_fragments/_resume_section.html:11
+msgid "Edit Resume Section"
+msgstr "რეზიუმეს სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/sections_fragments/_testimonials_section.html:11
+msgid "Edit Testimonials Section"
+msgstr "რეკომენდაციის სექციის რედაქტირება"
+
+#: web_resume/templates/resume_app/sections_fragments/_testimonials_section.html:21
+#, python-format
+msgid "Create Testimonials For %(name)s"
+msgstr "%(name)s-ისთვის რეკომენდაციის დაწერა"
+
+#: web_resume/templates/resume_app/sections_fragments/_testimonials_section.html:29
+#, python-format
+msgid "Sign In to Create Testimonials For %(name)s"
+msgstr "რეკომენდაციის %(name)s-ისთვის დასაწერად, საჭიროა ავტორიზაცია"
+
+#: web_resume/templates/resume_app/sections_fragments/_testimonials_section.html:75
+msgid ""
+"This is just a sample item. You can delete it — it’s not visible to others."
+msgstr ""
+"ეს არის მხოლოდ ნიმუში. შეგიძლიათ წაშალოთ — სხვა მომხმარებლებისთვის არ არის "
+"ხილული."
+
+#: web_resume/templates/users/change_password_page.html:64
+msgid "Change Your Password"
+msgstr "შეცვალეთ პაროლი"
+
+#: web_resume/templates/users/change_password_page.html:65
+msgid "Enter your current password and your new password below."
+msgstr "შეიყვანეთ არსებული პაროლი და შემდეგ ახალი პაროლი."
+
+#: web_resume/templates/users/change_password_page.html:84
+msgid "Back to account"
+msgstr "პროფილზე დაბრუნება"
+
+#: web_resume/templates/users/custom_password_reset.html:65
+msgid "Reset Your Password"
+msgstr "პაროლის აღდგენა"
+
+#: web_resume/templates/users/custom_password_reset.html:66
+msgid ""
+"Enter your email address below, and we'll send you a link to reset your "
+"password."
+msgstr "შეიყვანეთ თქვენი ელფოსტა, რათა გამოგიგზავნოთ ბმული პაროლის აღსადგენად."
+
+#: web_resume/templates/users/custom_password_reset.html:74
+msgid "Send Reset Link"
+msgstr "გაგზავნა"
+
+#: web_resume/templates/users/custom_password_reset.html:77
+msgid "Remembered your password?"
+msgstr "გახსოვთ პაროლი?"
+
+#: web_resume/templates/users/custom_password_reset.html:77
+msgid "Log in"
+msgstr "შესვლა"
+
+#: web_resume/templates/users/custom_reset_from_key_done.html:48
+msgid "Password Reset Successful"
+msgstr "პაროლი წარმატებით შეიცვალა"
+
+#: web_resume/templates/users/custom_reset_from_key_done.html:49
+msgid "Your password has been successfully updated."
+msgstr "თქვენი პაროლი წარმატებით განახლდა."
+
+#: web_resume/templates/users/custom_reset_from_key_done.html:50
+msgid "Go to Login"
+msgstr "შესვლის გვერდზე გადასვლა"
+
+#: web_resume/templates/users/custom_reset_from_key_invalid.html:46
+msgid "Invalid or Expired Link"
+msgstr "არასწორი ან ვადაგასული ბმული"
+
+#: web_resume/templates/users/custom_reset_from_key_invalid.html:47
+msgid ""
+"This password reset link is no longer valid. It may have already been used "
+"or expired."
+msgstr ""
+"მოცემული პაროლის აღდგენის ბმული აღარ არის მოქმედი. შესაძლოა, ის უკვე "
+"გამოყენებულია ან ვადაგასულია."
+
+#: web_resume/templates/users/custom_reset_from_key_invalid.html:48
+msgid "Request a new password reset"
+msgstr "მოითხოვეთ ახალი ლინკი"
+
+#: web_resume/templates/users/email/email_confirmation_code.html:6
+msgid "Verify your email"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:11
+#: web_resume/templates/users/email/email_confirmation_signup.html:9
+#, python-format
+msgid "Hello %(user.username)s,"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:13
+msgid "You're receiving this email because you signed up for Web Resume."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:15
+msgid "Your verification code is:"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:18
+msgid "Please enter this code on the website to complete your verification."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:19
+msgid "This code will expire in 10 minutes."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:22
+msgid "If you didn’t request this, you can safely ignore this email."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:23
+#: web_resume/templates/users/email/email_confirmation_signup.html:22
+msgid "Thanks,"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_code.html:24
+#: web_resume/templates/users/email/email_confirmation_signup.html:23
+#, python-format
+msgid "Need help? Contact us at %(support_email)s"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:6
+msgid "Confirm your email"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:11
+#, python-format
+msgid ""
+"You're receiving this email because you registered an account at "
+"%(site_name)s."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:13
+msgid "Please confirm your email address by clicking the link below:"
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:19
+#, python-format
+msgid "This link will expire in %(expiration_days)s days."
+msgstr ""
+
+#: web_resume/templates/users/email/email_confirmation_signup.html:20
+msgid "If you didn't register this account, please ignore this email."
+msgstr ""
+
+#: web_resume/templates/users/login.html:19
+#, python-format
+msgid ""
+"If you have not created an account yet, then please %(link)ssign "
+"up%(end_link)s first."
+msgstr ""
+
+#: web_resume/templates/users/login.html:42
+msgid "Sign in with a passkey"
+msgstr ""
+
+#: web_resume/templates/users/login.html:47
+msgid "Send me a sign-in code"
+msgstr ""
+
+#: web_resume/templates/users/second_step.html:67
+msgid "Complete Your Profile"
+msgstr "დაასრულეთ პროფილის შევსება"
+
+#: web_resume/templates/users/second_step.html:110
+msgid "Finish Setup"
+msgstr "დასრულება"
+
+#: web_resume/templates/users/signup_code_verification.html:103
+msgid "Enter the 6-digit Code"
+msgstr "შეიყვანეთ 6-ნიშნა კოდი"
+
+#: web_resume/templates/users/signup_code_verification.html:104
+msgid "We’ve sent a code to your email. Enter it below to verify your account."
+msgstr "კოდი გამოგზავნილია ელფოსტაზე. შეიყვანეთ იგი, რათა გაიაროთ ვერიფიკაცია."
+
+#: web_resume/templates/users/signup_code_verification.html:117
+msgid "Verify Code"
+msgstr "კოდის დადასტურება"
+
+#: web_resume/templates/users/signup_code_verification.html:122
+msgid "Didn't receive the code?"
+msgstr "კოდი არ მიგიღიათ?"
+
+#: web_resume/templates/users/signup_code_verification.html:124
+msgid "Resend"
+msgstr "განმეორებით გაგზავნა"
+
+#: web_resume/templates/users/webresume_auth.html:376
+#: web_resume/templates/users/webresume_auth.html:388
+msgid "Log In"
+msgstr "შესვლა"
+
+#: web_resume/templates/users/webresume_auth.html:417
+msgid "Forgot your password?"
+msgstr "დაგავიწყდა პაროლი?"
+
+#: web_resume/templates/users/webresume_auth.html:422
+#: web_resume/templates/users/webresume_auth.html:482
+msgid "Go Back"
+msgstr "დაბრუნება მთავარ გვერდზე"
+
+#: web_resume/templates/users/webresume_auth.html:428
+msgid "Or log in with"
+msgstr "ან გაირაეთ ავტორიზაცია:"
+
+#: web_resume/templates/users/webresume_auth.html:430
+msgid "Sign in with Google"
+msgstr "შესვლა Google-ით"
+
+#: web_resume/templates/users/webresume_auth.html:434
+msgid "Sign in with GitHub"
+msgstr "შესვლა GitHub-ით"
+
+#: web_resume/users/admin.py:25
+msgid "Personal info"
+msgstr ""
+
+#: web_resume/users/admin.py:27
+msgid "Permissions"
+msgstr ""
+
+#: web_resume/users/admin.py:38
+msgid "Important dates"
+msgstr ""
+
+#: web_resume/users/apps.py:9
+msgid "Users"
+msgstr ""
+
+#: web_resume/users/forms.py:28 web_resume/users/tests/test_forms.py:35
+msgid "This email has already been taken."
+msgstr "მოცემული მეილი დაკავებულია."
+
+#: web_resume/users/forms.py:147
+msgid "First Name *"
+msgstr "სახელი *"
+
+#: web_resume/users/forms.py:148
+msgid "Last Name *"
+msgstr "გვარი *"
+
+#: web_resume/users/forms.py:182
+msgid "Enter code"
+msgstr ""
+
+#: web_resume/users/models.py:30
+msgid "Name of User"
+msgstr ""
+
+#: web_resume/users/models.py:31
+msgid "email address"
+msgstr ""
+
+#: web_resume/users/tests/test_views.py:72 web_resume/users/views.py:45
+msgid "Information successfully updated"
+msgstr "ინფორმაცია წარმატებით განახლდა."
+
+#~ msgid "WebResume"
+#~ msgstr "ვებ-რეზიუმე"

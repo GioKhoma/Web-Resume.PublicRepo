@@ -1,0 +1,123 @@
+{% load static %}
+{% load static i18n %}
+
+               <div class="profile-item-container" id="feed_with_pagination">
+          {% for person in page_obj %}
+            <div class="profile-item-wrapper">
+              <div class="profile-item">
+                <h4>{{ person.specialization }}</h4>
+                <div style="margin-bottom: 1em;">
+                  <div style="margin-bottom: 1em;">
+                    <span style="font-weight: 600; color: #343a40;">
+                      <i class="icon fa-user-tag"></i>{{ person.get_status_display }}
+                    </span>
+                    <span id="follower_count_{{ person.id }}" style="float: right; font-weight: 600; color: #343a40;">
+                      <i class="icon"></i> {{ person.followers.count }} Followers
+                    </span>
+                  </div>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 1em;">
+                  {% if person.profile_photo %}
+                    <img src="{{ person.profile_photo.url }}" alt="Profile image" 
+                      style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #333; margin-right: 1em;">
+                  {% else %}
+                    <img src="{% static 'images/img/default_img.jpg' %}" alt="Profile image" 
+                      style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #333; margin-right: 1em;">
+                  {% endif %}
+                  <div>
+                    <div style="margin-bottom: 0.5em;">
+                      <h4>{{ person.full_name }}</h4>
+                    </div>
+                    <div>
+                      <ul class="actions small">
+                        {% if logged_profile %}
+                          <li id="follow_buttons_{{ person.id }}">
+                            {% if person in logged_profile.following.all %}
+                              <a href="#" class="button small"
+                                hx-post="{% url 'feed_app:manage_followings' 'unfollow' person.uuid %}"
+                                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                                hx-target="#follow_buttons_{{ person.id }}"
+                                hx-swap="outerHTML">{% trans "Unfollow" %}</a>
+                            {% else %}
+                              <a href="#" class="button small"
+                                hx-post="{% url 'feed_app:manage_followings' 'follow' person.uuid %}"
+                                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                                hx-target="#follow_buttons_{{ person.id }}"
+                                hx-swap="outerHTML">+ {% trans "Follow" %}</a>
+                            {% endif %}
+                          </li>
+                        {% else %}
+                          <li id="follow_buttons_{{ person.id }}">
+                            <a href="#" class="button small"
+                              hx-post="{% url 'feed_app:manage_followings' 'follow' person.uuid %}"
+                              hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                              hx-target="#modals_div"
+                              hx-swap="innerHTML">+ {% trans "Follow" %}</a>
+                          </li>
+                        {% endif %}
+                        <li><a href="{% url 'resume_app:public_resume_view' person.uuid %}" class="button small">{% trans "Profile" %}</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <hr style="margin: 1em 0;">
+
+                <ul class="actions profile-card-buttons">
+                  <li>
+                    <a href="{% url 'resume_app:public_resume_view' person.uuid %}#contact" 
+                       class="button special icon fa-envelope">
+                      {% trans "Contact" %}
+                    </a>
+                  </li>
+                  <li>
+                    <a href="{% url 'resume_app:public_resume_view' person.uuid %}#testimonials" 
+                       class="button icon">
+                      {% trans "Make Testimonials" %}
+                    </a>
+                  </li>
+                </ul>
+
+              </div>
+            </div>
+          {% endfor %}
+
+          {% if page_obj.paginator.count > per_page %}
+            <div class="pagination-wrapper">
+              <div class="pagination">
+                <ul class="actions">
+                  {% if page_obj.has_previous %}
+                    <li><a hx-get="?page={{ page_obj.previous_page_number }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">&laquo;</a></li>
+                  {% else %}
+                    <li><span class="button small disabled">&laquo;</span></li>
+                  {% endif %}
+
+                  {% if 1 not in page_numbers_to_show %}
+                    <li><a hx-get="?page=1&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">1</a></li>
+                    <li><span class="button small disabled">...</span></li>
+                  {% endif %}
+
+                  {% for num in page_numbers_to_show %}
+                    {% if num == page_obj.number %}
+                      <li><span class="button small active">{{ num }}</span></li>
+                    {% else %}
+                      <li><a hx-get="?page={{ num }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">{{ num }}</a></li>
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if page_obj.paginator.num_pages not in page_numbers_to_show %}
+                    <li><span class="button small disabled">...</span></li>
+                    <li><a hx-get="?page={{ page_obj.paginator.num_pages }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">{{ page_obj.paginator.num_pages }}</a></li>
+                  {% endif %}
+
+                  {% if page_obj.has_next %}
+                    <li><a hx-get="?page={{ page_obj.next_page_number }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">&raquo;</a></li>
+                  {% else %}
+                    <li><span class="button small disabled">&raquo;</span></li>
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+          {% endif %}
+        </div>

@@ -1,0 +1,97 @@
+{% load static i18n %}
+
+<!-- ======= Follow List Modal ======= -->
+<div class="modal fade" id="followListModal" tabindex="-1" aria-labelledby="followListModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="followListModalLabel">
+          {% if follow_type == 'followers' %}
+            {% trans "Fun Club Members" %}
+          {% else %}
+            {% trans "Minions" %}
+          {% endif %}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+
+      <div class="modal-body">
+        {% if follow_list %}
+          <ul class="list-group list-group-flush">
+            {% for follow in follow_list %}
+              <li class="list-group-item d-flex align-items-center gap-3 border-0 py-2 align-items-center">
+                {% if follow.profile_photo %}
+                  <img src="{{ follow.profile_photo.url }}" alt="{% trans 'Profile Photo' %}" class="rounded-circle shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
+                {% else %}
+                  <img src="{% static 'images/img/default_img.jpg' %}" alt="{% trans 'Default Profile' %}" class="rounded-circle shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
+                {% endif %}
+
+                <a
+                    href="#"
+                    hx-get="{% url 'resume_app:public_resume_view' follow.uuid %}"
+                    hx-target="#block_content"
+                    hx-swap="innerHTML"
+                    hx-push-url="true"
+                    class="text-decoration-none fs-6 fw-semibold text-dark flex-grow-1" style="transition: color 0.2s;">
+                  {{ follow.first_name|title }} {{ follow.last_name|title }}
+                </a>
+
+                <!-- Follow / Unfollow Button -->
+                <div id="follow_buttons_modal_{{ follow.id }}">
+                  {% if user.is_authenticated and logged_profile != follow %}
+                    {% if follow in logged_profile.following.all %}
+                      <button
+                        hx-post="{% url 'resume_app:manage_followings' 'unfollow' follow.uuid 'from_modal' %}"
+                        hx-target="#follow_buttons_modal_{{ follow.id }}"
+                        hx-swap="outerHTML"
+                        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                        class="btn btn-sm btn-outline-secondary">
+                          {% trans "Unfollow" %}
+                      </button>
+                    {% else %}
+                      <button
+                        hx-post="{% url 'resume_app:manage_followings' 'follow' follow.uuid 'from_modal' %}"
+                        hx-target="#follow_buttons_modal_{{ follow.id }}"
+                        hx-swap="outerHTML"
+                        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                        class="btn btn-sm btn-primary">
+                          {% trans "Follow" %}
+                      </button>
+                    {% endif %}
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-center text-muted">{% trans "No members found." %}</p>
+        {% endif %}
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  const modalEl = document.getElementById('followListModal');
+  const modal = new bootstrap.Modal(modalEl);
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    if (event.detail.target.id === 'block_content') {
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) {
+        modalInstance.hide();
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        document.body.classList.remove('modal-open');
+        document.body.style.paddingRight = '';
+      }
+    }
+  });
+})();
+</script>

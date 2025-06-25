@@ -1,0 +1,50 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: url("{% static 'images/img/auth_background.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        font-family: sans-serif;
+        color: #333;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .verification-sent {
+        background-color: rgba(226, 226, 226, 0.92);
+        display: inline-block;
+        padding: 40px;
+        border-radius: 12px;
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .verification-sent h2 {
+        font-size: 26px;
+        margin-bottom: 20px;
+        color: #e74c3c;
+    }
+
+    .verification-sent p {
+        font-size: 16px;
+    }
+
+    .verification-sent a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #7a86f5;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+{% load static i18n %}
+<div class="verification-sent">
+    <h2>{% trans "Invalid or Expired Link" %}</h2>
+    <p>{% trans "This password reset link is no longer valid. It may have already been used or expired." %}</p>
+    <a href="{% url 'account_reset_password' %}">{% trans "Request a new password reset" %}</a>
+</div>
+{% endblock %}

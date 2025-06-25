@@ -1,0 +1,27 @@
+{% load static i18n %}
+
+<div class="mt-2" id="manage_buttons_{{ notification.id }}" hx-swap-oob="true">
+</div>
+
+<div class="swiper-slide" id="testimonail_item_{{ item.id }}">
+  <div class="testimonial-item" data-aos="fade-up">
+    <p style="word-break: break-word; overflow-wrap: break-word;">
+      <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+      {{ item.maker_text }}
+      <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+    </p>
+    <h3>{{ item.maker_full_name }}</h3>
+    <h4>{{ item.maker_specialization }}</h4>
+
+    {% if item.maker_profile.uuid %}
+      <a 
+        hx-get="{% url 'resume_app:public_resume_view' item.maker_profile.uuid %}" 
+        hx-target="#block_content"
+        hx-swap="innerHTML"
+        hx-push-url="true"
+        class="btn btn-sm btn-outline-primary mt-2">
+        {% trans "View Profile" %}
+      </a>
+    {% endif %}
+  </div>
+</div>

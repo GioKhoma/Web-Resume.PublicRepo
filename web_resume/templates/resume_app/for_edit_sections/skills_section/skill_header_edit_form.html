@@ -1,0 +1,27 @@
+{% load i18n %}
+
+<form method="POST" 
+      hx-post="{% url 'resume_app:skill_header_edit' 'save' %}" 
+      hx-target="#skill_header_text" 
+      hx-swap="outerHTML"
+      id="skill_header_form">
+
+  {% csrf_token %}
+
+  <div class="d-flex align-items-center gap-2" id="skill_header_text">
+    {{ form.text }}
+
+    <button type="submit" class="btn btn-outline-primary btn-sm">
+      {% trans "Save" %}
+    </button>
+
+    <a 
+      hx-post="{% url 'resume_app:skill_header_edit' 'cancel' %}"
+      hx-target="#skill_header_text"
+      hx-swap="outerHTML"
+      class="btn btn-outline-primary btn-sm">
+      {% trans "Cancel" %}
+    </a>
+  </div>
+
+</form>

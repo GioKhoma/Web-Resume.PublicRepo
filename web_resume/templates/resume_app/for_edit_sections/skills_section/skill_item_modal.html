@@ -1,0 +1,65 @@
+{% load static i18n %}
+
+<div class="modal fade" id="addFactModal" tabindex="-1" aria-labelledby="addFactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addFactModalLabel">
+          {% if action == "create" %}
+            {% trans "Add New Skill" %}
+          {% else %}
+            {% trans "Edit Skill" %}
+          {% endif %}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+
+      {% if action == "create" %}
+      <form 
+        hx-post="{% url 'resume_app:skill_item_crud' %}"
+        hx-target="#skill_item_{{ target_column }}"
+        hx-swap="beforeend"
+      >
+      {% else %}
+      <form 
+        hx-post="{% url 'resume_app:skill_item_crud' skill.id %}"
+        hx-target="#skill_{{skill.id}}"
+        hx-swap="outerHTML"
+      >
+      {% endif %}
+        {% csrf_token %}
+        <div class="modal-body">
+          {{ form.name.label_tag }}
+          {{ form.name }}
+          {{ form.level.label_tag }}
+          {{ form.level }}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+          <button type="submit" class="btn btn-primary btn-sm">{% trans "Submit" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const modal = new bootstrap.Modal(document.getElementById('addFactModal'));
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    const modalEl = document.getElementById('addFactModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+
+    if (
+      event.detail.target.id.startsWith("skill_item_") ||
+      event.detail.target.id.startsWith("skill_")
+    ) {
+      if (modalInstance) {
+        modalInstance.hide();
+      }
+    }
+  });
+})();
+</script>

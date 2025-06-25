@@ -1,0 +1,183 @@
+{% load static i18n %}
+<style>
+  /* Custom Modal Styles */
+  .custom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1050;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: customModalFadeIn 0.3s ease-out;
+  }
+
+  .custom-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .custom-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 20px;
+  }
+
+  .custom-modal-content {
+    position: relative;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    animation: customModalSlideIn 0.3s ease-out;
+  }
+
+  .custom-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .custom-modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #333;
+  }
+
+  /* Updated close button as span */
+  .custom-close-btn {
+    font-size: 1.5rem;
+    color: #6c757d;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .custom-close-btn:hover {
+    background-color: #e9ecef;
+    color: #000;
+  }
+
+  .custom-modal-body {
+    padding: 20px;
+    text-align: center;
+  }
+
+  .custom-modal-body p {
+    margin-bottom: 0.5rem;
+  }
+
+  .custom-modal-body .lead {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .custom-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Button styles */
+  .custom-modal-btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .custom-modal-btn-primary {
+    background-color: #2e3842;
+    color: white !important;
+    border-color: #2e3842;
+  }
+
+  .custom-modal-btn-primary:hover {
+    background-color: #1a2229;
+    border-color: #1a2229;
+  }
+
+  .custom-modal-btn-secondary {
+    background-color: #6c757d;
+    color: white !important;
+    border-color: #6c757d;
+  }
+
+  .custom-modal-btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+  }
+
+  /* Animations */
+  @keyframes customModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes customModalSlideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+
+
+<div id="loginAlertModal" class="custom-modal">
+  <div class="custom-modal-overlay"></div>
+  <div class="custom-modal-dialog">
+    <div class="custom-modal-content">
+      <div class="custom-modal-header">
+        <h5 class="custom-modal-title">{% trans "Login Required" %}</h5>
+        <span class="custom-close-btn" onclick="this.closest('.custom-modal').remove()">
+          &times;
+        </span>
+      </div>
+      <div class="custom-modal-body">
+        <p class="lead">{% trans "You need to be logged in to perform this action." %}</p>
+        <p>{% trans "Please sign in or register to continue using this feature." %}</p>
+      </div>
+      <div class="custom-modal-footer">
+        <a href="{% url 'users:custom_auth' %}" class="custom-modal-btn custom-modal-btn-secondary">
+          <i class="icon fa-user-plus"></i> {% trans "Log In / Sign Up" %}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // Close modal when clicking outside
+  document.addEventListener('click', function(event) {
+    const modal = document.querySelector('.custom-modal');
+    if (modal && event.target.classList.contains('custom-modal-overlay')) {
+      modal.remove();
+    }
+  });
+
+  // Close modal with Escape key
+  document.addEventListener('keydown', function(event) {
+    const modal = document.querySelector('.custom-modal');
+    if (modal && event.key === 'Escape') {
+      modal.remove();
+    }
+  });
+</script>

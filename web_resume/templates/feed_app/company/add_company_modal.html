@@ -1,0 +1,161 @@
+{% load i18n %}
+<style>
+  .custom-modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .custom-modal {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .custom-modal .form-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .custom-modal label {
+    font-weight: bold;
+  }
+
+  .custom-modal input,
+  .custom-modal textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+
+<!-- MODAL: Add Organization -->
+<div id="organizationModal" class="custom-modal-overlay">
+  <div class="custom-modal">
+    <button class="modal-close" onclick="closeOrganizationModal()">&times;</button>
+    <h4>{% trans "Add New Organization" %}</h4>
+
+    {% if from_company_feed %}
+    <form 
+    hx-post="{% url 'feed_app:create_company' %}?action=from_company_feed"
+    hx-target="#companies_table"
+    hx-swap="afterbegin"
+    id="organizationForm"enctype="multipart/form-data">
+    {% elif edit_company %}
+    <form 
+      hx-post="{% url 'feed_app:edit_or_delete_company' company.uuid %}"
+      hx-target="#org_{{ company.id }}"
+      hx-swap="outerHTML"
+      id="organizationForm"enctype="multipart/form-data">
+    {% else %}
+    <form 
+    hx-post="{% url 'feed_app:create_company' %}"
+    hx-target="#organization_field"
+    hx-swap="innerHTML"
+    id="organizationForm"enctype="multipart/form-data">
+    {% endif %}
+
+      {% csrf_token %}
+      <div class="row uniform 50%">
+        <div class="12u$">
+          {{ form.name.label_tag }}
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+
+        <div class="12u$">
+          {{ form.description.label_tag }}
+          {{ form.description }}
+          {{ form.description.errors }}
+        </div>
+
+        <div class="12u$">
+          {{ form.website.label_tag }}
+          {{ form.website }}
+          {{ form.website.errors }}
+        </div>
+
+        <div class="12u$">
+          {{ form.logo.label_tag }}
+          {{ form.logo }}
+          {{ form.logo.errors }}
+        </div>
+
+        <div class="12u$">
+          <ul class="actions">
+            <li><button type="submit" class="special">{% trans "Create" %}</button></li>
+            <li><button type="button" onclick="closeOrganizationModal()">{% trans "Cancel" %}</button></li>
+          </ul>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Track successful form submissions
+  let formSubmitted = false;
+
+  // Show modal immediately after swap into #company_modals
+  document.body.addEventListener("htmx:afterSwap", function (event) {
+    const modal = document.getElementById("organizationModal");
+
+    // Show modal if loaded into company_modals
+    if (event.detail.target.id === "company_modals" && modal) {
+      modal.style.display = "flex";
+      formSubmitted = false;
+    }
+
+    // Close modal if form response is rendered into any of our target containers
+    const successTargets = ["organization_field", "companies_table", `org_{{ company.id|default:'' }}`];
+    if (successTargets.includes(event.detail.target.id) && modal) {
+      // Only close if this was a form submission (not initial load)
+      if (formSubmitted) {
+        modal.style.display = "none";
+        formSubmitted = false;
+      }
+    }
+  });
+
+  // Track when form is submitted
+  document.body.addEventListener("htmx:beforeSend", function(event) {
+    if (event.detail.elt.id === "organizationForm") {
+      formSubmitted = true;
+    }
+  });
+
+  // Close on background click
+  function backgroundClose(event) {
+    if (event.target.id === "organizationModal") {
+      closeOrganizationModal();
+    }
+  }
+
+  // Close programmatically
+  function closeOrganizationModal() {
+    const modal = document.getElementById("organizationModal");
+    if (modal) {
+      modal.style.display = "none";
+      // Clear the modal content if needed
+      document.getElementById("company_modals").innerHTML = "";
+    }
+  }
+</script>
+

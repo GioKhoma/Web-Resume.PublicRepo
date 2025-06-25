@@ -1,0 +1,24 @@
+
+{% load static i18n %}
+<div class="d-flex justify-content-between align-items-center" id="fact_about_text">
+  <form
+    hx-post="{% url 'resume_app:fact_desc_edit' 'save' %}"
+    hx-target="#fact_about_text"
+    hx-swap="outerHTML"
+  >
+    {% csrf_token %}
+    <p class="mb-0">{{ form.about_facts }}</p>
+    <div class="ms-3 d-flex gap-2">
+      <button type="submit" class="btn btn-outline-primary btn-sm">
+        {% trans "Save" %}
+      </button>
+      <a 
+        hx-post="{% url 'resume_app:fact_desc_edit' 'cancel' %}"
+        hx-target="#fact_about_text"
+        hx-swap="outerHTML"
+        class="btn btn-outline-secondary btn-sm">
+        {% trans "Cancel" %}
+      </a>
+    </div>
+  </form>
+</div>

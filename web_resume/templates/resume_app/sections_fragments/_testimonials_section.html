@@ -1,0 +1,118 @@
+{% load static i18n %}
+
+<section id="testimonials" class="testimonials section-bg position-relative">
+  {% if profile.uuid == request.user.profile.uuid %}
+    <a 
+      hx-get="{% url 'resume_app:testimonials_edit_start_end' 'start' %}"
+      hx-target="#testimonials"
+      hx-swap="outerHTML"
+      class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only"
+      style="z-index: 999;">
+      <i class="bi bi-pencil-square"></i> {% trans "Edit Testimonials Section" %}
+    </a>
+  {% elif user.is_authenticated %}
+    <a 
+      hx-get="{% url 'resume_app:make_testimonials_for_other' profile.uuid %}"
+      hx-target="#testimonials_modal"
+      hx-swap="innerHTML"
+      class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only"
+      style="z-index: 999;">
+      <i class="bi bi-pencil-square"></i> 
+      {% blocktrans with name=profile.first_name %}Create Testimonials For {{ name }}{% endblocktrans %}
+    </a>
+  {% else %}
+    <a 
+      href="{% url 'users:custom_auth' %}?next={% url 'resume_app:public_resume_view' profile.uuid %}#testimonials"
+      class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only"
+      style="z-index: 999;">
+      <i class="bi bi-pencil-square"></i>
+      {% blocktrans with name=profile.first_name %}Sign In to Create Testimonials For {{ name }}{% endblocktrans %}
+    </a>
+  {% endif %}
+
+  <div id="testimonials_modal"></div>
+
+  <div class="container">
+    <div class="section-title">
+      <h2>{% trans "Testimonials" %}</h2>
+      <p>{{ testimonials_header.text }}</p>
+    </div>
+
+    <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
+      <div id="testimonials_main_table" class="swiper-wrapper {% if testimonials_items|length <= 2 %}justify-content-center{% endif %}">
+        {% for item in testimonials_items %}
+          {% if item.maker_profile %}
+          <div class="swiper-slide" id="testimonail_item_{{ item.id }}">
+            <div class="testimonial-item" data-aos="fade-up">
+              <p style="word-break: break-word; overflow-wrap: break-word;">
+                <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                {{ item.maker_text }}
+                <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+              </p>
+              <h3>{{ item.maker_full_name }}</h3>
+              <h4>{{ item.maker_specialization }}</h4>
+              <a 
+                hx-get="{% url 'resume_app:public_resume_view' item.maker_profile.uuid %}" 
+                hx-target="#block_content"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                class="btn btn-sm btn-outline-primary mt-2">
+                {% trans "View Profile" %}
+              </a>
+            </div>
+          </div>
+          {% else %}
+            {% if profile.uuid == request.user.profile.uuid %}
+            <div class="swiper-slide" id="testimonail_item_{{ item.id }}">
+              <div class="testimonial-item" data-aos="fade-up">
+                <p style="word-break: break-word; overflow-wrap: break-word;">
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  {{ item.maker_text }}
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+                <h3>{{ item.maker_full_name }}</h3>
+                <h4>{{ item.maker_specialization }}</h4>
+                <h3>{% trans "This is just a sample item. You can delete it — it’s not visible to others." %}</h3>
+              </div>
+            </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.body.addEventListener('htmx:afterSwap', function(evt) {
+    if (evt.detail.target.id === 'testimonials') {
+      const swiper = new Swiper('.testimonials-slider', {
+        loop: true,
+        autoplay: {
+          delay: 5000,
+          disableOnInteraction: false
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true
+        },
+        breakpoints: {
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 20
+          },
+          1200: {
+            slidesPerView: 2,
+            spaceBetween: 20
+          }
+        }
+      });
+
+      if (typeof AOS !== 'undefined') {
+        AOS.refresh();
+      }
+    }
+  });
+</script>

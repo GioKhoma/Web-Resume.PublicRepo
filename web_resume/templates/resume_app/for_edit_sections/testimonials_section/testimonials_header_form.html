@@ -1,0 +1,40 @@
+{% load static i18n %}
+
+<form 
+  hx-post="{% url 'resume_app:edit_testimonials_header' %}" 
+  hx-target="#testimonials_header_text" 
+  hx-swap="outerHTML"
+  class="section-title d-flex justify-content-between align-items-center" 
+  id="testimonials_header_text"
+>
+  {% csrf_token %}
+  <div style="flex-grow: 1; margin-right: 1rem;">
+    <h2>{% trans "Testimonials" %}</h2>
+    <textarea 
+      name="text" 
+      class="form-control w-100" 
+      rows="4" 
+      style="min-width: 400px;"
+      placeholder="{% trans 'Write header text...' %}"
+    >{{ form.text.value }}</textarea>
+  </div>
+  <div class="d-flex flex-column justify-content-start">
+    <button 
+      type="submit" 
+      class="btn btn-sm btn-outline-primary ms-2 mb-2"
+      style="min-width: 140px;"
+    >
+      <i class="bi bi-check-lg"></i> {% trans "Save" %}
+    </button>
+    <button 
+      type="button" 
+      class="btn btn-sm btn-outline-danger ms-2"
+      hx-get="{% url 'resume_app:edit_testimonials_header' 'cancel' %}" 
+      hx-target="#testimonials_header_text" 
+      hx-swap="outerHTML"
+      style="min-width: 140px;"
+    >
+      <i class="bi bi-x-lg"></i> {% trans "Cancel" %}
+    </button>
+  </div>
+</form>

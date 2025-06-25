@@ -1,0 +1,116 @@
+{% extends 'users/base.html' %}
+{% load static i18n %}
+{% load widget_tweaks %}
+
+{% block head %}
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: url("{% static 'images/img/auth_background.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        color: #c4c3ca;
+    }
+
+    .form-group {
+        margin-bottom: 20px;  /* 👈 add this line */
+    }
+
+    .form-style {
+        padding: 13px 20px;
+        padding-left: 55px;
+        height: 48px;
+        width: 100%;
+        font-weight: 500;
+        border-radius: 4px;
+        font-size: 14px;
+        background-color: #1f2029;
+        color: #c4c3ca;
+        border: none;
+        box-shadow: 0 4px 8px 0 rgba(21,21,21,.2);
+    }
+
+    .btn {
+        margin-top: 20px;
+        background-color: #ffeba7;
+        color: #102770;
+        padding: 12px 24px;
+        font-weight: 600;
+        border: none;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+        background-color: #363740
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    input[type="radio"] {
+    transform: scale(1.5);
+    margin-right: 8px;
+}
+</style>
+
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="col-md-6">
+            <div class="card p-4" style="background-color: #1b1818; border-radius: 10px;">
+                <h4 class="text-center mb-4" style="color: #fff;">{% trans "Complete Your Profile" %}</h4>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {# Loop through all fields except is_published #}
+                    {% for field in form %}
+                        {% if field.name != 'is_published' %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field|add_class:"form-style" }}
+                                {% if field.errors %}
+                                    <div class="text-danger">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    {# Custom layout for is_published field #}
+                    <div style="margin-top: 20px;">
+                        <label style="color: #fff; font-size: 1.1rem;">{{ form.is_published.label }}</label>
+
+                        <div style="color: #aaa; font-size: 0.95rem; margin-top: 4px; margin-bottom: 12px;">
+                            {% trans "If you set your profile as hidden, it will not appear in the public profile feed. Employers and other users won't be able to find you. This may reduce your chances of being contacted." %}
+                        </div>
+
+                        <div class="language-selector"
+                            style="display: flex; flex-direction: row; gap: 12px; margin-top: 12px; align-items: flex-start;">
+                            {% for radio in form.is_published %}
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    {{ radio.tag }}
+                                    <label for="{{ radio.id_for_label }}" style="color: #fff; font-size: 1rem;">
+                                        {{ radio.choice_label }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        {% if form.is_published.errors %}
+                            <div class="text-danger">{{ form.is_published.errors }}</div>
+                        {% endif %}
+                    </div>
+
+
+                    <button type="submit" class="btn btn-block mt-4">{% trans "Finish Setup" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

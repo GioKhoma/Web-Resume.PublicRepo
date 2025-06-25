@@ -1,0 +1,12 @@
+{% load i18n %}
+
+<div class="d-flex justify-content-between align-items-center" id="skill_header_text">
+  <p class="mb-0">{{ skill_header.text }}</p>
+  <a 
+    hx-get="{% url 'resume_app:skill_header_edit' %}"
+    hx-target="#skill_header_text"
+    hx-swap="outerHTML"
+    class="btn btn-outline-primary btn-sm ms-3">
+    {% trans "Edit Description" %}
+  </a>
+</div>

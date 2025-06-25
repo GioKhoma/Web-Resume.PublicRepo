@@ -1,0 +1,31 @@
+{% load static i18n %}
+<!-- Follower / Following -->
+  <div id="follower_count" class="d-flex justify-content-center gap-3 mt-1 text-light small">
+
+    <!-- Followers (Fun Club) -->
+    <div 
+      role="button"
+      style="text-align: center; cursor: pointer;" 
+      hx-get="{% url 'resume_app:follow_list' profile.uuid 'followers' %}" 
+      hx-target="#modals" 
+      hx-trigger="click"
+      hx-swap="innerHTML"
+    >
+      <strong>{{ profile.followers.count }}</strong><br>
+      <span>{% trans "Fun Club" %}</span>
+    </div>
+
+    <!-- Following (Minions) -->
+    <div 
+      role="button"
+      style="text-align: center; cursor: pointer;" 
+      hx-get="{% url 'resume_app:follow_list' profile.uuid 'followings' %}" 
+      hx-target="#modals" 
+      hx-trigger="click"
+      hx-swap="innerHTML"
+    >
+      <strong>{{ profile.following.count }}</strong><br>
+      <span>{% trans "Minions" %}</span>
+    </div>
+
+  </div>

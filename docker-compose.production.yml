@@ -1,0 +1,176 @@
+# volumes:
+#   production_postgres_data: {}
+#   production_postgres_data_backups: {}
+#   production_traefik: {}
+#   production_redis_data: {}
+#   web_resume_portainer_data: {}
+
+# services:
+#   django: &django
+#     build:
+#       context: .
+#       dockerfile: ./compose/production/django/Dockerfile
+
+#     image: web_resume_production_django
+#     depends_on:
+#       - postgres
+#       - redis
+#     env_file:
+#       - ./.envs/.production/.django
+#       - ./.envs/.production/.postgres
+#     command: /start
+
+#   postgres:
+#     build:
+#       context: .
+#       dockerfile: ./compose/production/postgres/Dockerfile
+#     image: web_resume_production_postgres
+#     volumes:
+#       - production_postgres_data:/var/lib/postgresql/data
+#       - production_postgres_data_backups:/backups
+#     env_file:
+#       - ./.envs/.production/.postgres
+
+#   traefik:
+#     build:
+#       context: .
+#       dockerfile: ./compose/production/traefik/Dockerfile
+#     image: web_resume_production_traefik
+#     depends_on:
+#       - django
+#     volumes:
+#       - production_traefik:/etc/traefik/acme
+#     ports:
+#       - '0.0.0.0:80:80'
+#       - '0.0.0.0:443:443'
+#       - '0.0.0.0:5555:5555'
+
+#   redis:
+#     image: docker.io/redis:6
+#     volumes:
+#       - production_redis_data:/data
+
+#   celeryworker:
+#     <<: *django
+#     image: web_resume_production_celeryworker
+#     command: /start-celeryworker
+
+#   # celerybeat:
+#   #   <<: *django
+#   #   image: web_resume_production_celerybeat
+#   #   command: /start-celerybeat
+
+#   flower:
+#     <<: *django
+#     image: web_resume_production_flower
+#     command: /start-flower
+
+#   # awscli:
+#   #   build:
+#   #     context: .
+#   #     dockerfile: ./compose/production/aws/Dockerfile
+#   #   env_file:
+#   #     - ./.envs/.production/.django
+#   #   volumes:
+#   #     - production_postgres_data_backups:/backups:z
+
+#   portainer:
+#     image: portainer/portainer-ce
+#     container_name: portainer
+#     command: -H unix:///var/run/docker.sock
+#     volumes:
+#       - /var/run/docker.sock:/var/run/docker.sock
+#       - web_resume_portainer_data:/data
+#     labels:
+#       - "traefik.enable=true"
+#       - "traefik.http.routers.portainer-router.rule=Host(`portainer.webresume.ge`)"
+#       - "traefik.http.routers.portainer-router.entrypoints=web-secure"
+#       - "traefik.http.routers.portainer-router.tls.certresolver=letsencrypt"
+#       - "traefik.http.services.portainer.loadbalancer.server.port=9000"
+
+
+
+# New
+volumes:
+  production_postgres_data: {}
+  production_postgres_data_backups: {}
+  production_traefik: {}
+  production_redis_data: {}
+  web_resume_portainer_data: {}
+
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/production/django/Dockerfile
+    image: web_resume_production_django
+    depends_on:
+      - postgres
+      - redis
+    env_file:
+      - ./.envs/.production/.django
+      - ./.envs/.production/.postgres
+    command: /start
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: web_resume_production_postgres
+    volumes:
+      - production_postgres_data:/var/lib/postgresql/data
+      - production_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.production/.postgres
+
+  traefik:
+    build:
+      context: .
+      dockerfile: ./compose/production/traefik/Dockerfile
+    image: web_resume_production_traefik
+    depends_on:
+      - django
+    volumes:
+      - production_traefik:/etc/traefik/acme
+    ports:
+      - '0.0.0.0:80:80'
+      - '0.0.0.0:443:443'
+      - '0.0.0.0:5555:5555'
+
+  redis:
+    image: docker.io/redis:6
+    volumes:
+      - production_redis_data:/data
+
+  celeryworker:
+    <<: *django
+    image: web_resume_production_celeryworker
+    command: /start-celeryworker
+
+  flower:
+    <<: *django
+    image: web_resume_production_flower
+    command: /start-flower
+    expose:
+      - "5555"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.flower-router.rule=Host(`flower.webresume.ge`)"
+      - "traefik.http.routers.flower-router.entrypoints=web-secure"
+      - "traefik.http.routers.flower-router.tls.certresolver=letsencrypt"
+      - "traefik.http.services.flower.loadbalancer.server.port=5555"
+
+  portainer:
+    image: portainer/portainer-ce
+    container_name: portainer
+    command: -H unix:///var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - web_resume_portainer_data:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.portainer-router.rule=Host(`portainer.webresume.ge`)"
+      - "traefik.http.routers.portainer-router.entrypoints=web-secure"
+      - "traefik.http.routers.portainer-router.tls.certresolver=letsencrypt"
+      - "traefik.http.services.portainer.loadbalancer.server.port=9000"
+

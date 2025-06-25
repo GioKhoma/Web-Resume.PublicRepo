@@ -1,0 +1,28 @@
+{% load i18n %}
+
+<li id="follow_buttons_{{ target_profile.id }}">
+    {% if is_following %}
+        <a 
+            href="#" 
+            hx-post="{% url 'feed_app:manage_followings' 'unfollow' target_profile.uuid %}"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+            hx-target="#follow_buttons_{{ target_profile.id }}"
+            hx-swap="outerHTML"
+            class="button small">{% trans "Unfollow" %}
+        </a>
+    {% else %}
+        <a 
+            href="#" 
+            hx-post="{% url 'feed_app:manage_followings' 'follow' target_profile.uuid %}"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+            hx-target="#follow_buttons_{{ target_profile.id }}"
+            hx-swap="outerHTML"
+            class="button small">+ {% trans "Follow" %}
+        </a>
+    {% endif %}
+    </li>
+
+
+<span id="follower_count_{{ target_profile.id }}" hx-swap-oob="true " style="float: right; font-weight: 600; color: #343a40;">
+    <i class="icon"></i> {{ follower_count }} Followers
+</span>

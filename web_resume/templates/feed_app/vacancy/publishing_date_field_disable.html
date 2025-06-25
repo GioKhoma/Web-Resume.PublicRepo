@@ -1,0 +1,24 @@
+{% load i18n %}    
+    
+    <div id="publishing_date_field_div">
+      <div class="12u$">
+        <label>{% trans "Planned Publication" %}</label>
+        <div class="row">
+          <div class="6u 12u$(xsmall)">
+            <input 
+              type="checkbox"
+              name="planned_publication"
+              id="{{ job_vacancy_form.planned_publication.id_for_label }}"
+              hx-get="{% url 'feed_app:publishing_date_toggle' %}?action=enable"
+              hx-target="#publishing_date_field_div"
+              hx-swap="outerHTML"
+            >
+            <label for="{{ job_vacancy_form.planned_publication.id_for_label }}">
+              {% trans "Schedule publication for a future date" %}
+            </label>
+          </div>
+        </div>
+        {{ job_vacancy_form.planned_publication.errors }}
+      </div>
+
+    </div>

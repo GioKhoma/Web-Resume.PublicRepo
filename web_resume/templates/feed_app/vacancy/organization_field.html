@@ -1,0 +1,38 @@
+<style>
+.square-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  text-align: center;
+  line-height: 28px;
+  font-size: 18px;
+  font-weight: bold;
+  border: 1px solid #ccc;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.square-button:hover {
+  background-color: #e5e5e5;
+}
+</style>
+
+<div class="field-label-with-button" style="display: flex; align-items: center; justify-content: space-between;">
+  <label for="{{ job_vacancy_form.organization.id_for_label }}" style="margin-right: 10px;">
+    {{ job_vacancy_form.organization.label }} ({{logged_profile.full_name}})
+  </label>
+<button
+  type="button"
+  class="square-button"
+  hx-get="{% url 'feed_app:create_company' %}"
+  hx-target="#company_modals"
+  hx-swap="innerHTML">
+  &#x2795;
+</button>
+</div>
+
+{{ job_vacancy_form.organization }}
+{{ job_vacancy_form.organization.errors }}
+
+

@@ -1,0 +1,84 @@
+{% load static i18n %}
+
+<section id="services" class="services position-relative">
+  <a 
+    hx-get="{% url 'resume_app:services_section_start_end' 'end' %}"
+    hx-target="#services"
+    hx-swap="outerHTML"
+    class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only" 
+    style="z-index: 999;"
+  >
+    <i class="bi bi-pencil-square"></i> {% trans "Finish Editing" %}
+  </a>
+
+  <div class="container">
+    <!-- Section header with HTMX edit support -->
+    <div class="section-title d-flex justify-content-between align-items-center" id="services_header_text">
+      <div>
+        <h2>{% trans "Services" %}</h2>
+        <p>{{ service_header.header_text }}</p>
+      </div>
+      <div>
+        <a 
+          hx-get="{% url 'resume_app:edit_service_header_text' %}"
+          hx-target="#services_header_text"
+          hx-swap="outerHTML"
+          class="btn btn-sm btn-outline-primary ms-2"
+        >
+          <i class="bi bi-pencil"></i> {% trans "Edit Header Text" %}
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal container -->
+    <div id="services_modal"></div>
+
+    <!-- Subsection: My Services + Add -->
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <h2 class="d-inline-block position-relative pb-1">
+        {% trans "My Services" %}
+        <span class="position-absolute bottom-0 start-0 bg-primary" style="height: 2px; width: 50px;"></span>
+      </h2>
+      <a
+        hx-get="{% url 'resume_app:service_item_crud' %}"
+        hx-target="#services_modal"
+        hx-swap="innerHTML"
+        class="btn btn-sm btn-outline-success"
+      >
+        <i class="bi bi-plus-lg"></i> {% trans "Add Service" %}
+      </a>
+    </div>
+
+    <!-- List of services -->
+    <div class="row" id="service_item_table">
+      {% for item in service_items %}
+        <div class="col-lg-4 col-md-6 icon-box" id="service_item_{{ item.id }}">
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="icon"><i class="{{ item.icon }}"></i></div>
+            <div>
+              <a 
+                hx-get="{% url 'resume_app:service_item_crud' item.id %}" 
+                hx-target="#services_modal" 
+                hx-swap="innerHTML" 
+                class="btn btn-sm btn-outline-primary me-1"
+              >
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a 
+                hx-delete="{% url 'resume_app:service_item_crud' item.id %}" 
+                hx-target="#service_item_{{ item.id }}" 
+                hx-swap="outerHTML" 
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="btn btn-sm btn-outline-danger"
+              >
+                <i class="bi bi-trash"></i>
+              </a>
+            </div>
+          </div>
+          <h4 class="title"><a href="#">{{ item.title }}</a></h4>
+          <p class="description">{{ item.content }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

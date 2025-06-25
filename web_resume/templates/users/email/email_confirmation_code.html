@@ -1,0 +1,27 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{% trans "Verify your email" %}</title>
+</head>
+<body style="font-family: sans-serif; color: #333; background-color: #f9f9f9; padding: 30px;">
+    <div style="max-width: 600px; background: white; margin: auto; border-radius: 12px; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+        <h2 style="color: #333;">{% blocktrans %}Hello {{ user.username }},{% endblocktrans %}</h2>
+
+        <p>{% blocktrans %}You're receiving this email because you signed up for Web Resume.{% endblocktrans %}</p>
+
+        <p><strong>{% trans "Your verification code is:" %}</strong></p>
+        <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #7a86f5;">{{ code }}</p>
+
+        <p>{% trans "Please enter this code on the website to complete your verification." %}</p>
+        <p>{% trans "This code will expire in 10 minutes." %}</p>
+
+        <br>
+        <p>{% trans "If you didn’t request this, you can safely ignore this email." %}</p>
+        <p>{% trans "Thanks," %}<br>{{ site_name }} Team</p>
+        <p>{% blocktrans %}Need help? Contact us at {{ support_email }}{% endblocktrans %}</p>
+    </div>
+</body>
+</html>

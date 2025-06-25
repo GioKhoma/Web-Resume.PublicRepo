@@ -1,0 +1,15 @@
+<!-- Filter Box -->
+ {% load static i18n %}
+<div id="filter-box" class="hidden" style="margin-top: 1em;">
+
+</div>
+
+<div class="3u 12u$(small)" id="manage_filter_button" hx-swap-oob="true">
+<button class="button fit" type="button"
+    hx-get="{% url 'feed_app:enable_disable_filter' 'enable' %}"
+    hx-target="#filter-box"
+    hx-swap="innerHTML"
+>
+    {% trans "Filters" %}
+</button>
+</div>

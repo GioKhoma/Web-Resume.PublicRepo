@@ -1,0 +1,56 @@
+{% load i18n %}
+
+<!-- ======= Edit Background Photo Modal ======= -->
+<div class="modal fade" id="editBackgroundModal" tabindex="-1" aria-labelledby="editBackgroundModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editBackgroundModalLabel">{% trans "Edit Background Photo" %}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+      
+      <form 
+        hx-post="{% url 'resume_app:edit_background_photo' %}" 
+        hx-target="#hero"
+        hx-swap="outerHTML"
+        enctype="multipart/form-data"
+      >
+        {% csrf_token %}
+        <div class="modal-body">
+          {{ form.backgroung_photo.label_tag }}
+          {{ form.backgroung_photo }}
+
+          {% if profile.backgroung_photo %}
+          <div class="mt-2">
+              <img src="{{ profile.backgroung_photo.url }}" alt="{% trans 'Current background' %}" class="img-thumbnail" style="max-width: 100%;">
+          </div>
+          <div class="form-check mt-2">
+              {{ form.delete_background }}
+              {{ form.delete_background.label_tag }}
+          </div>
+          {% endif %}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+          <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Changes" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const modal = new bootstrap.Modal(document.getElementById('editBackgroundModal'));
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    const modalEl = document.getElementById('editBackgroundModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+
+    if (event.detail.target.id === 'hero' && modalInstance) {
+      modalInstance.hide();
+    }
+  });
+})();
+</script>

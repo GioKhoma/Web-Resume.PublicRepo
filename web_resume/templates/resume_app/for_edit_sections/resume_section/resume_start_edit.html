@@ -1,0 +1,113 @@
+{% load static i18n %}
+
+<section id="resume" class="resume position-relative">
+  <a 
+    hx-get="{% url 'resume_app:start_end_resume_edit' 'end' %}"
+    hx-target="#resume"
+    hx-swap="outerHTML"
+    class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only" 
+    style="z-index: 999;"
+  >
+    <i class="bi bi-pencil-square"></i> {% trans "Finish Editing" %}
+  </a>
+
+  <div class="container">
+    <div class="section-title d-flex justify-content-between align-items-center" id="resume_header_text">
+      <div>
+        <h2>{% trans "Resume" %}</h2>
+        <p>{{ resume_header_text.header_text }}</p>
+      </div>
+      <div>
+        <a 
+          hx-get="{% url 'resume_app:edit_resume_header_text' %}"
+          hx-target="#resume_header_text"
+          hx-swap="outerHTML"
+          class="btn btn-sm btn-outline-primary ms-2"
+        >
+          <i class="bi bi-pencil"></i> {% trans "Edit Header Text" %}
+        </a>
+      </div>
+    </div>
+
+    <div id="resume_modal"></div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <h3 class="resume-title">{% trans "Sections" %}</h3>
+      <a 
+        hx-get="{% url 'resume_app:header_item_crud' %}" 
+        hx-target="#resume_modal" 
+        hx-swap="innerHTML" 
+        class="btn btn-sm btn-outline-success"
+      >
+        <i class="bi bi-plus-lg"></i> {% trans "Add Section" %}
+      </a>
+    </div>
+
+    <div id="header_items_container" class="row">
+      {% for header_item, items in grouped_resume_items.items %}
+        <div class="col-12 mb-4" id="header_item_{{ header_item.id }}">
+          <div class="d-flex justify-content-between align-items-center">
+            <h3 class="resume-title mb-0">{{ header_item.header_text }}</h3>
+            <div>
+              <a 
+                hx-get="{% url 'resume_app:header_item_crud' header_item.id %}" 
+                hx-target="#resume_modal" 
+                hx-swap="innerHTML" 
+                class="btn btn-sm btn-outline-primary me-1"
+              >
+                <i class="bi bi-pencil-square"></i> {% trans "Edit" %}
+              </a>
+              <a 
+                hx-delete="{% url 'resume_app:header_item_crud' header_item.id %}" 
+                hx-target="#header_item_{{ header_item.id }}" 
+                hx-swap="outerHTML" 
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="btn btn-sm btn-outline-danger"
+              >
+                <i class="bi bi-trash"></i> {% trans "Delete" %}
+              </a>
+            </div>
+          </div>
+
+          <div id="header_item_table_{{ header_item.id }}" class="mt-3">
+            {% for item in items %}
+              <div class="resume-item position-relative border rounded p-3 mb-3" id="item_{{ item.id }}">
+                <h4>{{ item.content_title }}</h4>
+                <h5>{{ item.date_range }}</h5>
+                <p>{{ item.text }}</p>
+                <div class="position-absolute top-0 end-0 mt-2 me-2">
+                  <a 
+                    hx-get="{% url 'resume_app:resume_item_crud' header_item.id item.id %}" 
+                    hx-target="#resume_modal" 
+                    hx-swap="innerHTML" 
+                    class="btn btn-sm btn-outline-primary me-1"
+                  >
+                    <i class="bi bi-pencil"></i> {% trans "Edit" %}
+                  </a>
+                  <a 
+                    hx-delete="{% url 'resume_app:resume_item_crud' header_item.id item.id %}" 
+                    hx-target="#item_{{ item.id }}" 
+                    hx-swap="outerHTML" 
+                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                    class="btn btn-sm btn-outline-danger"
+                  >
+                    <i class="bi bi-trash"></i> {% trans "Delete" %}
+                  </a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <a 
+            hx-get="{% url 'resume_app:resume_item_crud' header_item.id %}" 
+            hx-target="#resume_modal" 
+            hx-swap="innerHTML" 
+            class="btn btn-sm btn-outline-success"
+          >
+            <i class="bi bi-plus-lg"></i> {% trans "Add Item" %}
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

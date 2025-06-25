@@ -1,0 +1,28 @@
+{% load static i18n %}
+
+<div class="col-lg-4 col-md-6 icon-box" id="service_item_{{ item.id }}">
+  <div class="d-flex justify-content-between align-items-start">
+    <div class="icon"><i class="{{ item.icon }}"></i></div>
+    <div>
+      <a 
+        hx-get="{% url 'resume_app:service_item_crud' item.id %}" 
+        hx-target="#services_modal" 
+        hx-swap="innerHTML" 
+        class="btn btn-sm btn-outline-primary me-1"
+      >
+        <i class="bi bi-pencil-square"></i> {% trans "Edit" %}
+      </a>
+      <a 
+        hx-delete="{% url 'resume_app:service_item_crud' item.id %}" 
+        hx-target="#service_item_{{ item.id }}" 
+        hx-swap="outerHTML" 
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        class="btn btn-sm btn-outline-danger"
+      >
+        <i class="bi bi-trash"></i> {% trans "Delete" %}
+      </a>
+    </div>
+  </div>
+  <h4 class="title"><a href="#">{{ item.title }}</a></h4>
+  <p class="description">{{ item.content }}</p>
+</div>

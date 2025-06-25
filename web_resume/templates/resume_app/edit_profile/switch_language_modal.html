@@ -1,0 +1,94 @@
+{% load i18n %}
+<style>
+  .custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+  }
+
+  .custom-modal {
+    background: #fff;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 300px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+  }
+
+  .custom-modal h5 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  .custom-modal .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: transparent;
+    border: 2px solid #007bff;
+    color: #007bff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: bold;
+  }
+
+  .custom-modal .btn:hover {
+    background-color: #007bff;
+    color: white;
+  }
+</style>
+
+<!-- Modal -->
+<div id="customLanguageModal" class="custom-modal-overlay" onclick="backgroundClose(event)">
+  <div class="custom-modal">
+    <button class="modal-close" onclick="closeLanguageModal()">&times;</button>
+    <h5>{% trans "Select Language" %}</h5>
+
+    <form method="post" action="{% url 'landing_page:set_language' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <input type="hidden" name="language" id="selectedLang">
+
+      <button type="submit" class="btn" onclick="selectLang('ka')">ქართული</button>
+      <button type="submit" class="btn" onclick="selectLang('en')">ENGLISH</button>
+      <!-- <button type="submit" class="btn" onclick="selectLang('ru')">Русский</button> -->
+    </form>
+  </div>
+</div>
+
+<script>
+  function selectLang(langCode) {
+    document.getElementById('selectedLang').value = langCode;
+  }
+
+  function closeLanguageModal() {
+    document.getElementById('customLanguageModal').style.display = 'none';
+  }
+
+  function backgroundClose(event) {
+    if (event.target.id === 'customLanguageModal') {
+      closeLanguageModal();
+    }
+  }
+</script>

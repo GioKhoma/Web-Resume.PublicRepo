@@ -1,0 +1,66 @@
+{% load static i18n %}
+
+<div class="col-md-6 col-lg-4 mb-4" id="testimonial_{{ item.id }}">
+  <div class="testimonial-item position-relative border p-3 pt-5 rounded bg-white">
+
+    <!-- Action Buttons -->
+    <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
+      <!-- Toggle Visibility -->
+      {% if item.visibility %}
+        <a 
+          hx-post="{% url 'resume_app:edit_testimonials_items' item.id 'disable' %}"
+          hx-target="#testimonial_{{ item.id }}"
+          hx-swap="outerHTML"
+          hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+          class="btn btn-sm btn-outline-secondary"
+        >
+          <i class="bi bi-eye"></i>
+        </a>
+      {% else %}
+        <a 
+          hx-post="{% url 'resume_app:edit_testimonials_items' item.id 'enable' %}"
+          hx-target="#testimonial_{{ item.id }}"
+          hx-swap="outerHTML"
+          hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+          class="btn btn-sm btn-outline-secondary"
+        >
+          <i class="bi bi-eye-slash"></i>
+        </a>
+      {% endif %}
+
+      <!-- Delete -->
+      <a 
+        hx-delete="{% url 'resume_app:edit_testimonials_items' item.id %}"
+        hx-target="#testimonial_{{ item.id }}"
+        hx-swap="outerHTML"
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        class="btn btn-sm btn-outline-danger"
+      >
+        <i class="bi bi-trash"></i>
+      </a>
+    </div>
+
+    <!-- Content -->
+    <p style="word-break: break-word; overflow-wrap: break-word;">
+      <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+      {{ item.maker_text }}
+      <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+    </p>
+
+    <h5 class="mb-1">{{ item.maker_full_name }}</h5>
+    <small class="text-muted mb-3">{{ item.maker_specialization }}</small>
+
+    {% if item.maker_profile.uuid %}
+      <a 
+        hx-get="{% url 'resume_app:public_resume_view' item.maker_profile.uuid %}" 
+        hx-target="#block_content"
+        hx-swap="innerHTML"
+        hx-push-url="true"
+        class="btn btn-sm btn-outline-primary mt-2">
+        {% trans "View Profile" %}
+      </a>
+    {% else %}
+      <h5>{% trans "This item has no creator. It’s recommended to delete it." %}</h5>
+    {% endif %}
+  </div>
+</div>

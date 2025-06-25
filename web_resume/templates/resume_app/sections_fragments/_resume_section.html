@@ -1,0 +1,34 @@
+{% load static i18n %}
+
+<section id="resume" class="resume position-relative">
+  {% if profile.uuid == request.user.profile.uuid %}
+  <a
+    hx-get="{% url 'resume_app:start_end_resume_edit' 'start' %}"
+    hx-target="#resume"
+    hx-swap="outerHTML"
+    class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only"
+    style="z-index: 999;">
+    <i class="bi bi-pencil-square"></i> {% trans "Edit Resume Section" %}
+  </a>
+  {% endif %}
+  <div class="container">
+    <div class="section-title">
+      <h2>{% trans "Resume" %}</h2>
+      <p>{{ resume_header_text.header_text }}</p>
+    </div>
+
+    <div class="row">
+      {% for header_item, items in grouped_resume_items.items %}
+        <h3 class="resume-title">{{ header_item.header_text }}</h3>
+
+        {% for item in items %}
+          <div class="resume-item">
+            <h4>{{ item.content_title }}</h4>
+            <h5>{{ item.date_range }}</h5>
+            <p>{{ item.text }}</p>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

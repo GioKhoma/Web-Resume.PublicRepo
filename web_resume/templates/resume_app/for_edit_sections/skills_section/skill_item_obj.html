@@ -1,0 +1,30 @@
+{% load i18n %}
+
+<div class="progress position-relative" id="skill_{{ skill.id }}">
+    <span class="skill">{{ skill.name }} <i class="val">{{ skill.level }}%</i></span>
+    <div class="progress-bar-wrap">
+        <div class="progress-bar"
+            role="progressbar"
+            aria-valuenow="{{ skill.level }}"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            style="width:{{ skill.level }}%;"></div>
+    </div>
+    <div class="mt-2">
+        <a 
+            hx-get="{% url 'resume_app:skill_item_crud' skill.id %}"
+            hx-target="#modal_div"
+            hx-swap="innerHTML"
+            class="btn btn-outline-primary btn-sm me-2">
+            {% trans "Edit" %}
+        </a>
+        <a 
+            hx-delete="{% url 'resume_app:skill_item_crud' skill.id %}"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+            hx-target="#skill_{{ skill.id }}"
+            hx-swap="outerHTML"
+            class="btn btn-outline-danger btn-sm">
+            {% trans "Delete" %}
+        </a>
+    </div>
+</div>

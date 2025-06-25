@@ -1,0 +1,56 @@
+{% load static i18n %}
+
+<div class="modal fade" id="testimonialItemModal" tabindex="-1" aria-labelledby="testimonialItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <form 
+        hx-post="{% url 'resume_app:make_testimonials_for_other' owner.uuid %}"
+        hx-swap="none"
+        hx-on::after-request="if(event.detail.successful) { 
+          bootstrap.Modal.getInstance(document.getElementById('testimonialItemModal')).hide(); }">
+
+        {% csrf_token %}
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="testimonialItemModalLabel">
+            {% blocktrans with name=owner.full_name %}Create Testimonial For {{ name }}{% endblocktrans %}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">{% trans "Your Full Name" %}:</label>
+            {{ form.maker_full_name }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">{% trans "Your Specialization" %}:</label>
+            {{ form.maker_specialization }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">{% trans "Testimonial Text" %}:</label>
+            {{ form.maker_text }}
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+            {% trans "Close" %}
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            {% trans "Create" %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  var testimonialModal = new bootstrap.Modal(document.getElementById('testimonialItemModal'));
+  testimonialModal.show();
+
+  document.getElementById('testimonialItemModal').addEventListener('hidden.bs.modal', function() {
+    document.getElementById('testimonials_modal').innerHTML = '';
+  });
+</script>

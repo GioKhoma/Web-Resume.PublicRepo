@@ -1,0 +1,130 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: url("{% static 'images/img/auth_background.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        font-family: sans-serif;
+        color: #333;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .verification-sent {
+        background-color: rgba(226, 226, 226, 0.92);
+        display: inline-block;
+        padding: 40px;
+        border-radius: 12px;
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .verification-sent h2 {
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    .code-inputs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .code-inputs input {
+        width: 50px;
+        height: 60px;
+        font-size: 32px;
+        text-align: center;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        background: white;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .code-inputs input:focus {
+        border-color: #7a86f5;
+    }
+
+    button {
+        padding: 12px 24px;
+        background-color: #7a86f5;
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.2s;
+    }
+
+    button:hover {
+        background-color: #5f6be0;
+    }
+
+    .resend-link {
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    .resend-link a {
+        color: #7a86f5;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .message-box {
+        margin-top: 20px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .message-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .message-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+{% load static i18n %}
+<div class="verification-sent">
+    <h2>{% trans "Enter the 6-digit Code" %}</h2>
+    <p>{% trans "We’ve sent a code to your email. Enter it below to verify your account." %}</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-box {% if message.tags == 'error' %}message-error{% else %}message-success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'users:verify_email_code' uidb64=uidb64 %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% trans "Verify Code" %}</button>
+    </form>
+
+    <form method="post" action="{% url 'users:resend_verification_code' uidb64=uidb64 %}" style="margin-top: 20px;">
+        {% csrf_token %}
+        <span style="font-size: 14px; color: #333;">{% trans "Didn't receive the code?" %}</span>
+        <button type="submit" style="background-color: transparent; color: #7a86f5; font-weight: bold; border: none; cursor: pointer; font-size: 14px; padding: 0; margin-left: 4px;">
+            {% trans "Resend" %}
+        </button>
+    </form>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,215 @@
+{% extends "landing_page/base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<div id="modals"></div>
+
+<div id="both_section">
+<section id="One" class="wrapper style3">
+  <div class="inner">
+    <header class="align-center">
+      <p>{% trans "Find your next career opportunity" %}</p>
+      <!-- <h2>{% trans "Explore career opportunities on WebResume" %}</h2> -->
+    </header>
+  </div>
+</section>
+
+<section id="two" class="wrapper style2 position-relative">
+        <!-- <header class="align-center">
+          <h2>{% trans "Explore career opportunities on WebResume" %}</h2>
+        </header> -->
+    <div style="position: absolute; top: 20px; right: 20px; z-index: 100;">
+        
+      <ul class="actions" style="margin-bottom: 0;">
+        
+          {% if user.is_authenticated %}
+            <li><a 
+              hx-get="{% url 'feed_app:companies_page' %}"
+              hx-target="#landing_block_content"
+              hx-swap="innerHTML"
+              hx-push-url="true"
+            class="button alt icon solid fa-building">
+              {% trans "Companies" %}
+            </a></li>
+            <li><a 
+              hx-get="{% url 'feed_app:add_vacancy' %}"
+              hx-target="#landing_block_content"
+              hx-swap="innerHTML"
+              hx-push-url="true"
+            class="button alt icon solid fa-plus">
+              {% trans "Post Vacancy" %}
+            </a></li>
+          {% else %}
+            <li><a 
+              hx-get="{% url 'resume_app:auth_alert' %}"
+              hx-target="#modals"
+              hx-swap="innerHTML"
+            class="button alt icon solid fa-building">
+              {% trans "Companies" %}
+            </a></li>
+            <li><a 
+              hx-get="{% url 'resume_app:auth_alert' %}"
+              hx-target="#modals"
+              hx-swap="innerHTML"
+            class="button alt icon solid fa-plus">
+            {% trans "Post Vacancy" %}
+          </a></li>
+          {% endif %}
+      </ul>
+  </div>
+
+    <div id="filter-box" class="hidden" style="margin-top: 1em;"></div>
+    <div id="modals_div"></div>
+
+    <div class="box">
+      <div class="content">
+        <div class="vacancy-item-container" id="vacancy_feed_with_pagination">
+
+
+              <style>
+                /* Base table styling */
+                .table-wrapper table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  color: #333;
+                }
+
+                /* Ensure all rows have same background */
+                .table-wrapper table tbody tr,
+                .table-wrapper table tbody tr:nth-child(even),
+                .table-wrapper table tbody tr:nth-child(odd) {
+                  background-color: white !important;
+                }
+
+                /* Hover effect for full row */
+                .table-wrapper table tbody tr:hover {
+                  background-color: #f2f9f9 !important;
+                  transition: background-color 0.2s ease;
+                }
+
+                /* Table spacing and borders */
+                .table-wrapper table th,
+                .table-wrapper table td {
+                  padding: 0.75em;
+                  border-bottom: 1px solid #ddd;
+                }
+
+                /* Header style */
+                .table-wrapper table th {
+                  background-color: #f8f8f8;
+                  font-weight: bold;
+                }
+
+                /* Clean inline link styling */
+                .hover-link {
+                  text-decoration: none;
+                  color: inherit;
+                }
+
+                .hover-link:hover {
+                  text-decoration: underline;
+                  color: inherit;
+                }
+              </style>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{% trans "Name" %}</th>
+                      <th>{% trans "Supplier" %}</th>
+                      <th>{% trans "Created at" %}</th>
+                      <th>{% trans "Deadline" %}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for obj in vacancies %}
+                    <tr>
+                      <td>
+                        <a 
+                        hx-get="{% url 'feed_app:vacancy_detail' obj.uuid %}"
+                        hx-target="#both_section"
+                        hx-swap="innerHTML"
+                        hx-push-url="true"
+                        href="#" 
+                        class="hover-link">
+                          {{ obj.title }}
+                        </a>
+                      </td>
+                      <td>
+                        {% if obj.organization %}
+                          <a 
+                          hx-get="{% url 'feed_app:company_detail' obj.organization.uuid %}"
+                          hx-target="#both_section"
+                          hx-swap="innerHTML"
+                          hx-push-url="true"
+                          href="#" 
+                          class="hover-link">{{ obj.organization }}</a>
+                        {% else %}
+                          <a href="{% url 'resume_app:public_resume_view' obj.profile.uuid %}" class="hover-link">{{ obj.profile }}</a>
+                        {% endif %}
+                      </td>
+                      <td>
+                        {% if obj.publishing_date %}
+                          {{ obj.publishing_date }}
+                        {% else %}
+                          {{ obj.created_at }}
+                        {% endif %}
+                      </td>
+                      <td>{{ obj.deadline }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+
+
+
+
+
+          {% if page_obj.paginator.count > per_page %}
+            <div class="pagination-wrapper">
+              <div class="pagination">
+                <ul class="actions">
+                  {% if page_obj.has_previous %}
+                    <li><a hx-get="?page={{ page_obj.previous_page_number }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">&laquo;</a></li>
+                  {% else %}
+                    <li><span class="button small disabled">&laquo;</span></li>
+                  {% endif %}
+
+                  {% if 1 not in page_numbers_to_show %}
+                    <li><a hx-get="?page=1&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">1</a></li>
+                    <li><span class="button small disabled">...</span></li>
+                  {% endif %}
+
+                  {% for num in page_numbers_to_show %}
+                    {% if num == page_obj.number %}
+                      <li><span class="button small active">{{ num }}</span></li>
+                    {% else %}
+                      <li><a hx-get="?page={{ num }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">{{ num }}</a></li>
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if page_obj.paginator.num_pages not in page_numbers_to_show %}
+                    <li><span class="button small disabled">...</span></li>
+                    <li><a hx-get="?page={{ page_obj.paginator.num_pages }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">{{ page_obj.paginator.num_pages }}</a></li>
+                  {% endif %}
+
+                  {% if page_obj.has_next %}
+                    <li><a hx-get="?page={{ page_obj.next_page_number }}&{{ querystring }}" hx-target="#feed_with_pagination" class="button small">&raquo;</a></li>
+                  {% else %}
+                    <li><span class="button small disabled">&raquo;</span></li>
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+</section>
+</div>
+
+{% endblock content %}

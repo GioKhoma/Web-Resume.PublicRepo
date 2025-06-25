@@ -1,0 +1,74 @@
+{% load static i18n %}
+
+<!-- ======= About Section ======= -->
+<form
+  hx-post="{% url 'resume_app:about_section_edit' %}"
+  hx-target="#about"
+  hx-swap="outerHTML">
+  {% csrf_token %}
+  <section id="about" class="about position-relative">
+    {% if user.is_authenticated and profile.uuid == request.user.profile.uuid %}
+    <button
+      class="btn btn-info btn-sm position-absolute top-0 end-0 m-3" style="z-index: 999;">
+      <i class="bi bi-pencil-square"></i> {% trans "Finish Editing" %}
+    </button>
+    {% endif %}
+
+    <div class="container">
+      <div class="section-title">
+        <h2>{% trans "About" %}</h2>
+        <p>{{ form.header_text }}</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4" data-aos="fade-right">
+          {% if profile.profile_photo %}
+              <img src="{{ profile.profile_photo.url }}" class="img-fluid" alt="">
+          {% else %}
+              <img src="{% static 'images/img/default_img.jpg' %}" class="img-fluid" alt="">
+          {% endif %}
+        </div>
+        <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
+          <h3>{{ form.header_title }}</h3>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <ul>
+                <li>
+                  <i class="bi bi-chevron-right"></i> <strong>{% trans "Birthday:" %}</strong>
+                  <span>{{ form.birth_date }}</span>
+                </li>
+                <li>
+                  <i class="bi bi-chevron-right"></i> <strong>{% trans "Degree:" %}</strong>
+                  <span>{{ form.degree }}</span>
+                </li>
+                <li>
+                  <i class="bi bi-chevron-right"></i> <strong>{% trans "Hobbies:" %}</strong>
+                  <span>{{ form.hobbies }}</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-6">
+              <ul>
+                <li>
+                  <i class="bi bi-chevron-right"></i> <strong>{% trans "Age:" %}</strong>
+                  <span>{{ form.age }}</span>
+                </li>
+                <li>
+                  <i class="bi bi-chevron-right"></i> <strong>{% trans "Languages:" %}</strong>
+                  <span>{{ form.languages }}</span>
+                </li>
+                <li>
+                  <i class="bi bi-chevron-right"></i> <strong>{% trans "Life Motto:" %}</strong>
+                  <span>{{ form.motto }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p>{{ form.content_text }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</form>

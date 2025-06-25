@@ -1,0 +1,137 @@
+{% load static i18n %}
+
+<div class="modal" id="notificationsModal" style="display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;">
+  <div class="modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 9998;"></div>
+
+  <div class="modal-dialog modal-lg modal-dialog-scrollable" style="position: relative; z-index: 9999; margin: 1.75rem auto; max-width: 800px;">
+    <div class="modal-content" style="background-color: white; border-radius: 0.3rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-bell-fill me-2"></i> {% trans "Your Notifications" %}
+        </h5>
+        <button 
+          hx-post="{% url 'resume_app:notifications' %}"
+          hx-target="#unseened"
+          hx-swap="innerHTML"
+          hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+          type="button"
+          class="btn-close">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="list-group">
+          {% for item in all_notifications %}
+          <div id="notification_{{ item.id }}" class="list-group-item d-flex justify-content-between align-items-start position-relative" style="border-left: none; border-right: none; {% if not item.read %}background-color: rgba(248, 215, 218, 0.3);{% endif %}">
+            {% if not item.is_read %}
+            <span class="position-absolute top-50 start-0 translate-middle-y rounded-circle bg-danger" style="width: 8px; height: 8px;"></span>
+            {% endif %}
+            
+            <div style="flex: 1; margin-left: 16px;">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 {% if not item.read %}fw-bold{% endif %}">{{ item.title }}</h6>
+                <small class="{% if not item.read %}text-danger fw-bold{% else %}text-muted{% endif %}">{{ item.created_at }}</small>
+              </div>
+              <p class="mb-1 {% if not item.read %}fw-bold{% endif %}">{{ item.message }}</p>
+              
+              {% if item.testimonial_item and item.action_finished == False %}
+              <div class="mt-2" id="manage_buttons_{{ item.id }}">
+                <button 
+                  hx-post="{% url 'resume_app:manage_receivevd_testimonials' item.testimonial_item.id 'accept' %}"
+                  hx-target="#testimonials_main_table"
+                  hx-swap="beforeend"
+                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                  class="btn btn-sm btn-outline-success me-2">
+                  {% trans "Accept" %}
+                </button>
+                <button 
+                  hx-post="{% url 'resume_app:manage_receivevd_testimonials' item.testimonial_item.id 'decline' %}"
+                  hx-target="#manage_buttons_{{ item.id }}"
+                  hx-swap="outerHTML"
+                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                  class="btn btn-sm btn-outline-danger">
+                  {% trans "Decline" %}
+                </button>
+              </div>
+              {% endif %}
+            </div>
+            
+            <button 
+              hx-delete="{% url 'resume_app:notifications' item.id %}"
+              hx-target="#notification_{{ item.id }}"
+              hx-swap="outerHTML"
+              hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+              class="btn btn-sm btn-outline-danger ms-3">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button 
+          hx-post="{% url 'resume_app:notifications' %}"
+          hx-target="#unseened"
+          hx-swap="innerHTML"
+          hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+          type="button" class="btn btn-secondary">
+          {% trans "Close" %}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+document.body.addEventListener('htmx:afterSwap', function (event) {
+    if (event.detail.target.id === 'unseened' && event.detail.requestConfig.verb === 'post') {
+        // Clear the badge after POST
+        event.detail.target.innerHTML = '';
+
+        // Close and remove the modal
+        const modalEl = document.getElementById('notificationsModal');
+        if (modalEl) {
+            modalEl.style.display = 'none';
+            modalEl.remove();
+        }
+    }
+});
+</script>
+
+<script>
+    // Initialize Swiper after HTMX swap
+    document.body.addEventListener('htmx:afterSwap', function(evt) {
+      if (evt.detail.target.id === 'testimonials_main_table') {
+        // Reinitialize Swiper
+        const swiper = new Swiper('.testimonials-slider', {
+          loop: true,
+          autoplay: {
+            delay: 5000,
+            disableOnInteraction: false
+          },
+          pagination: {
+            el: '.swiper-pagination',
+            type: 'bullets',
+            clickable: true
+          },
+          breakpoints: {
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 20
+            },
+            1200: {
+              slidesPerView: 2,
+              spaceBetween: 20
+            }
+          }
+        });
+        
+        // Reinitialize AOS animations if needed
+        if (typeof AOS !== 'undefined') {
+          AOS.refresh();
+        }
+      }
+    });
+</script>

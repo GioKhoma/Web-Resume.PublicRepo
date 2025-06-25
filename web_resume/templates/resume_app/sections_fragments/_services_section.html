@@ -1,0 +1,30 @@
+{% load static i18n %}
+
+<section id="services" class="services position-relative">
+    {% if profile.uuid == request.user.profile.uuid %}
+        <a
+            hx-get="{% url 'resume_app:services_section_start_end' 'start' %}"
+            hx-target="#services"
+            hx-swap="outerHTML"
+            class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only"
+            style="z-index: 999;">
+            <i class="bi bi-pencil-square"></i> {% trans "Edit Services Section" %}
+        </a>
+    {% endif %}
+    <div class="container">
+        <div class="section-title">
+            <h2>{% trans "Services" %}</h2>
+            <p>{{ service_header.header_text }}</p>
+        </div>
+
+        <div class="row" id="service_item_table">
+            {% for item in service_items %}
+                <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" id="service_item_{{ item.id }}">
+                    <div class="icon"><i class="{{ item.icon }}"></i></div>
+                    <h4 class="title"><a href="">{{ item.title }}</a></h4>
+                    <p class="description">{{ item.content }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

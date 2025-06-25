@@ -1,0 +1,206 @@
+{% load i18n %}
+
+<section id="One" class="wrapper style3">
+  <div class="inner">
+    <header class="align-center">
+      <p>{% trans "Post your job opportunity" %}</p>
+      <h2>{% trans "Hire. Connect. Grow." %}</h2>
+    </header>
+  </div>
+</section>
+
+<section id="two" class="wrapper style2 position-relative">
+  <div class="inner">
+    <div class="box">
+      <div class="content">
+        <!-- Combined Header and Back Button -->
+        <div class="header-container">
+          <h2 class="page-title">{% trans "Create New Vacancy" %}</h2>
+          <ul class="actions" style="margin-bottom: 0;">
+            <li>
+              <a
+              hx-get="{% url 'feed_app:vacancies_feed' %}" 
+              hx-target="#landing_block_content"
+              hx-swap="innerHTML"
+              hx-push-url="true"
+              class="button alt icon solid fa-arrow-left">
+                {% trans "Back To Vacancies" %}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div id="company_modals"></div>
+
+        <!-- Vacancy Form -->
+
+      <form 
+        class="vacancy-form"
+        id="vacancy_form_id">
+        {% csrf_token %}
+        <div class="row uniform 50%">
+
+          <!-- Job Title -->
+          <div class="12u$">
+            {{ job_vacancy_form.title.label_tag }}
+            {{ job_vacancy_form.title }}
+            {{ job_vacancy_form.title.errors }}
+          </div>
+
+          <!-- Posted By Selector -->
+          <div class="12u$">
+            <label>{% trans "Posted By" %}</label>
+            <div class="row">
+              <div class="6u 12u$(xsmall)">
+                <input 
+                  type="radio"
+                  name="posted_by"
+                  id="posted_by_profile"
+                  value="profile"
+                  checked
+                  hx-get="{% url 'feed_app:organization_field_visibility' %}?action=disable"
+                  hx-target="#organization_field"
+                  hx-swap="innerHTML"
+                >
+                <label for="posted_by_profile">{% trans "My Profile" %} ({{ logged_profile.full_name }})</label>
+              </div>
+              <div class="6u$ 12u$(xsmall)">
+                <input 
+                  type="radio"
+                  name="posted_by"
+                  id="posted_by_organization"
+                  value="organization"
+                  hx-get="{% url 'feed_app:organization_field_visibility' %}?action=enable"
+                  hx-target="#organization_field"
+                  hx-swap="innerHTML"
+                >
+                <label for="posted_by_organization">{% trans "Organization" %}</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organization Field (hidden by default) -->
+          <div class="6u$ 12u$(xsmall)" id="organization_field">
+            
+          </div>
+
+          <div class="6u$ 12u$(xsmall)">
+            {{ job_vacancy_form.work_arrangement.label_tag }}
+            <div class="select-wrapper">
+              {{ job_vacancy_form.work_arrangement }}
+            </div>
+            {{ job_vacancy_form.work_arrangement.errors }}
+          </div>
+
+          <div class="6u$ 12u$(xsmall)">
+            {{ job_vacancy_form.location.label_tag }}
+            {{ job_vacancy_form.location }}
+            {{ job_vacancy_form.location.errors }}
+          </div>
+
+          <!-- Job Type & Work Arrangement -->
+          <div class="6u 12u$(xsmall)">
+            {{ job_vacancy_form.job_type.label_tag }}
+            <div class="select-wrapper">
+              {{ job_vacancy_form.job_type }}
+            </div>
+            {{ job_vacancy_form.job_type.errors }}
+          </div>
+
+          <!-- Category -->
+          <div class="12u$">
+            {{ job_vacancy_form.category.label_tag }}
+            <div class="select-wrapper">
+              {{ job_vacancy_form.category }}
+            </div>
+            {{ job_vacancy_form.category.errors }}
+          </div>
+
+          <!-- Salary -->
+          <div class="12u$">
+            {{ job_vacancy_form.salary.label_tag }}
+            {{ job_vacancy_form.salary }}
+            {{ job_vacancy_form.salary.errors }}
+          </div>
+
+          <!-- Job Description -->
+          <div class="12u$">
+            {{ job_vacancy_form.description.label_tag }}
+            {{ job_vacancy_form.description }}
+            {{ job_vacancy_form.description.errors }}
+          </div>
+
+          <!-- Deadline -->
+          <div class="12u$">
+            {{ job_vacancy_form.deadline.label_tag }}
+            {{ job_vacancy_form.deadline }}
+            {{ job_vacancy_form.deadline.errors }}
+          </div>
+
+          <!-- Planned Publication & Publishing Date -->
+          <div id="publishing_date_field_div">
+            <div class="12u$">
+              <label>{% trans "Planned Publication" %}</label>
+              <div class="row">
+                <div class="6u 12u$(xsmall)">
+                  <input 
+                    type="checkbox"
+                    name="planned_publication"
+                    id="{{ job_vacancy_form.planned_publication.id_for_label }}"
+                    hx-get="{% url 'feed_app:publishing_date_toggle' %}?action=enable"
+                    hx-target="#publishing_date_field_div"
+                    hx-swap="outerHTML"
+                  >
+                  <label for="{{ job_vacancy_form.planned_publication.id_for_label }}">
+                    {% trans "Schedule publication for a future date" %}
+                  </label>
+                </div>
+              </div>
+              {{ job_vacancy_form.planned_publication.errors }}
+            </div>
+
+          </div>
+
+          <!-- Submit / Reset -->
+          <div class="12u$ form-actions">
+            <ul class="actions">
+              <!-- Normal Submit (Post and go to feed) -->
+              <li>
+                <button 
+                  type="submit" 
+                  hx-post="{% url 'feed_app:add_vacancy' %}"
+                  hx-target="#both_section"
+                  hx-swap="innerHTML"
+                  class="special"
+                >
+                  {% trans 'Post Vacancy' %}
+                </button>
+              </li>
+
+              <!-- Save and Add Another -->
+              <li>
+                <button 
+                  hx-post="{% url 'feed_app:add_vacancy' %}?action=save_and_add_other"
+                  hx-target="#both_section"
+                  hx-swap="innerHTML"
+                >
+                  {% trans 'Post and Add Another' %}
+                </button>
+              </li>
+
+              <li>               
+              <button 
+                hx-get="{% url 'feed_app:add_vacancy' %}?action=reset_form"
+                hx-target="#both_section"
+                hx-swap="innerHTML"
+                >
+                  {% trans 'Reset Form' %}
+                </button></li>
+            </ul>
+          </div>
+        </div>
+      </form>
+      </div>
+    </div>
+  </div>
+</section>

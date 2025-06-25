@@ -1,0 +1,107 @@
+{% load i18n %}
+
+<!-- ======= Edit Profile Modal ======= -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editProfileModalLabel">{% trans "Edit Profile" %}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+      
+      <form 
+        hx-post="{% url 'resume_app:edit_profile' %}" 
+        hx-target="#profile_name"
+        hx-swap="outerHTML"
+        enctype="multipart/form-data"
+      >
+        {% csrf_token %}
+        <div class="modal-body">
+            {{ form.first_name.label_tag }}
+            {{ form.first_name }}
+
+            {{ form.last_name.label_tag }}
+            {{ form.last_name }}
+
+            {{ form.specialization.label_tag }}
+            {{ form.specialization }}
+
+            {{ form.status.label_tag }}
+            {{ form.status }}
+
+            {{ form.profile_photo.label_tag }}
+            {{ form.profile_photo }}
+
+            {% if profile.profile_photo %}
+            <div class="mt-2">
+                <img src="{{ profile.profile_photo.url }}" alt="{% trans 'Current photo' %}" class="img-thumbnail" style="max-width: 100px;">
+            </div>
+            <div class="form-check mt-2">
+                {{ form.delete_photo }}
+                {{ form.delete_photo.label_tag }}
+            </div>
+            {% endif %}
+
+            <div class="mt-4">
+            <label style="font-weight: 500;">{{ form.is_published.label }}</label>
+            <div style="color: #6c757d; font-size: 0.9rem; margin-bottom: 10px;">
+                {% trans "If you set your profile as hidden, it will not appear in the public profile feed. Employers and other users won't be able to find you. This may reduce your chances of being contacted." %}
+            </div>
+
+            <div class="d-flex gap-4">
+                {% for radio in form.is_published %}
+                    <div class="form-check">
+                        {{ radio.tag }}
+                        <label class="form-check-label" for="{{ radio.id_for_label }}">
+                            {{ radio.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if form.is_published.errors %}
+                <div class="text-danger mt-1">{{ form.is_published.errors }}</div>
+            {% endif %}
+        </div>
+
+            <hr>
+
+            {{ form.twitter.label_tag }}
+            {{ form.twitter }}
+
+            {{ form.facebook.label_tag }}
+            {{ form.facebook }}
+
+            {{ form.instagram.label_tag }}
+            {{ form.instagram }}
+
+            {{ form.linkedin.label_tag }}
+            {{ form.linkedin }}
+
+            {{ form.github.label_tag }}
+            {{ form.github }}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+          <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Changes" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const modal = new bootstrap.Modal(document.getElementById('editProfileModal'));
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    const modalEl = document.getElementById('editProfileModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+
+    if (event.detail.target.id === 'profile_name' && modalInstance) {
+      modalInstance.hide();
+    }
+  });
+})();
+</script>

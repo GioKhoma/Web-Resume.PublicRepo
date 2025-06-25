@@ -1,0 +1,79 @@
+{% load static i18n %}
+
+<section id="contact" class="contact position-relative">
+      {% if profile.uuid == request.user.profile.uuid %}
+        <a 
+          hx-get="{% url 'resume_app:edit_contact' %}"
+          hx-target="#contact"
+          hx-swap="outerHTML"
+        class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only" style="z-index: 999;">
+          <i class="bi bi-pencil-square"></i> {% trans "Edit Contact Section" %}
+        </a>
+      {% endif %}
+      
+      <div class="container">
+                <div class="section-title">
+          <h2>{% trans "Contact" %}</h2>
+        </div>
+
+        <div class="row" data-aos="fade-in">
+
+          <div class="col-lg-5 d-flex align-items-stretch" id="my_contact_info">
+            <div class="info">
+              <div class="address">
+                <i class="bi bi-geo-alt"></i>
+                <h4>{% trans "Location" %}:</h4>
+                <p>{{ contact_section.location }}</p>
+              </div>
+
+              <div class="email">
+                <i class="bi bi-envelope"></i>
+                <h4>{% trans "Email" %}:</h4>
+                <p>{{ contact_section.email }}</p>
+              </div>
+
+              <div class="phone">
+                <i class="bi bi-phone"></i>
+                <h4>{% trans "Call" %}:</h4>
+                <p>{{ contact_section.phone }}</p>
+              </div>
+
+              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12097.433213460943!2d-74.0062269!3d40.7101282!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb89d1fe6bc499443!2sDowntown+Conference+Center!5e0!3m2!1smk!2sbg!4v1539943755621" frameborder="0" style="border:0; width: 100%; height: 290px;" allowfullscreen></iframe>
+            </div>
+
+          </div>
+
+          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
+            <form 
+              hx-post="{% url 'resume_app:contact_view' profile.uuid %}"
+              hx-target="#contact"
+              hx-swap="outerHTML"
+            role="form" class="php-email-form">
+              {% csrf_token %}
+              <div class="row">
+                <div class="form-group col-md-6">
+                  <label for="name">{% trans "Your Name" %}</label>
+                   {{ contact_form.name }}
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="name">{% trans "Your Email" %}</label>
+                  {{ contact_form.email }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="name">{% trans "Subject" %}</label>
+                  {{ contact_form.subject }}
+              </div>
+              <div class="form-group">
+                <label for="name">{% trans "Message" %}</label>
+                  {{ contact_form.message }}
+              </div>
+              <div class="my-3">
+              </div>
+              <div class="text-center"><button type="submit">{% trans "Send Message" %}</button></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>

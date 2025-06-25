@@ -1,0 +1,70 @@
+{% load i18n %}
+
+<div class="modal fade" id="serviceItemModal" tabindex="-1" aria-labelledby="serviceItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      {% if action == 'create' %}
+      <form 
+        hx-post="{% url 'resume_app:service_item_crud' %}"  
+        hx-target="#service_item_table" 
+        hx-swap="beforeend">
+      {% else %}
+      <form 
+        hx-post="{% url 'resume_app:service_item_crud' item.id %}"  
+        hx-target="#service_item_{{ item.id }}" 
+        hx-swap="outerHTML">
+      {% endif %}
+      {% csrf_token %}
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="serviceItemModalLabel">
+          {% if action == "create" %}{% trans "Create Service" %}{% else %}{% trans "Edit Service" %}{% endif %}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mb-3">
+          {{ form.title.label_tag }}
+          {{ form.title }}
+        </div>
+        <div class="mb-3">
+          {{ form.icon.label_tag }}
+          {{ form.icon }}
+        </div>
+        <div class="mb-3">
+          {{ form.content.label_tag }}
+          {{ form.content }}
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+        <button type="submit" class="btn btn-primary btn-sm">
+          {% if action == "create" %}{% trans "Create" %}{% else %}{% trans "Save" %}{% endif %}
+        </button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  var serviceModal = new bootstrap.Modal(document.getElementById('serviceItemModal'));
+  serviceModal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    const targetId = event.detail.target.id;
+    if (targetId === "services_container" || targetId.startsWith("service_")) {
+      const modalEl = document.querySelector('.modal.show');
+      if (modalEl) {
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) {
+          modalInstance.hide();
+        }
+      }
+    }
+  });
+</script>
+

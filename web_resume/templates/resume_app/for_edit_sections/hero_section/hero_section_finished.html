@@ -1,0 +1,17 @@
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
+      <a 
+        hx-get="{% url 'resume_app:hero_section_crud' %}"
+        hx-target="#hero"
+        hx-swap="outerHTML"
+        class="btn btn-info btn-sm position-absolute top-0 end-0 me-3 mt-2"
+        style="z-index: 999;">
+        <i class="bi bi-pencil-square"></i> {% trans "Edit Hero Section" %}
+    </a>
+    <div class="hero-container" data-aos="fade-in">
+      <h1>{{ profile.first_name|title }} {{ profile.last_name|title }}</h1>
+      <p>I'm <span class="typed" data-typed-items="Back-End Developer, Software Engineer, Student"></span></p>
+    </div>
+  </section>
+
+<!-- End Hero -->

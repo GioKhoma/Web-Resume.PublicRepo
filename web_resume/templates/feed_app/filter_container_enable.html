@@ -1,0 +1,45 @@
+<!-- Filter Box -->
+ {% load static i18n %}
+<div id="filter-box" class="hidden" style="margin-top: 1em;">
+  <form 
+    id="profile-filter-form"
+    hx-get="/feed/"
+    hx-target="#feed_with_pagination"
+    hx-include="#profile-filter-form"
+    class="row uniform"
+  >
+
+    <!-- Status Dropdown -->
+    <div class="12u$">
+      <label for="id_sort_by" style="font-weight: bold;">{% trans "Filter by Status:" %}</label>
+      {{ filter_form.status }}
+    </div>
+
+    <!-- Sort By Dropdown -->
+    <div class="12u$" style="margin-top: 1em;">
+      <label for="id_sort_by" style="font-weight: bold;">{% trans "Sort By:" %}</label>
+      {{ filter_form.sort_by }}
+    </div>
+
+    <!-- Submit & Reset (Optional) -->
+    <div class="12u$">
+      <ul class="actions">
+        <!-- If you want Apply/Reset buttons back -->
+        <!-- 
+        <li><input type="submit" value="Apply Filters" class="special" /></li>
+        <li><input type="reset" value="Reset" onclick="document.getElementById('filter-box').classList.add('hidden')" /></li>
+        -->
+      </ul>
+    </div>
+  </form>
+</div>
+
+<!-- Filter Toggle Button -->
+<div class="3u 12u$(small)" id="manage_filter_button" hx-swap-oob="true">
+  <button class="button fit" type="button"
+      hx-get="{% url 'feed_app:enable_disable_filter' 'disable' %}"
+      hx-target="#filter-box"
+      hx-swap="innerHTML">
+    {% trans "Filters" %}
+  </button>
+</div>

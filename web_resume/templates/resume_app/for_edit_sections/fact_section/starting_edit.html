@@ -1,0 +1,69 @@
+{% load static i18n %}
+
+<!-- ======= Facts Section ======= -->
+<section id="facts" class="facts position-relative">
+  {% if user.is_authenticated and profile.uuid == request.user.profile.uuid %}
+  <a 
+    hx-get="{% url 'resume_app:fact_section_start_editing' 'end' %}"
+    hx-target="#facts"
+    hx-swap="outerHTML"
+    class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only" 
+    style="z-index: 999;">
+    <i class="bi bi-pencil-square"></i> {% trans "Finish Editing" %}
+  </a>
+  {% endif %}
+  <div class="container">
+    <div class="section-title">
+      <h2>{% trans "Facts" %}</h2>
+      <div class="d-flex justify-content-between align-items-center" id="fact_about_text">
+        <p class="mb-0">{{ fact_text.about_facts }}</p>
+        <a 
+          hx-get="{% url 'resume_app:fact_desc_edit' %}"
+          hx-target="#fact_about_text"
+          hx-swap="outerHTML"
+          class="btn btn-outline-primary btn-sm ms-3">
+          {% trans "Edit Description" %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal_div"></div>
+  <a 
+    hx-get="{% url 'resume_app:fact_item_crud' %}"
+    hx-target="#modal_div"
+    hx-swap="innerHTML"
+    class="btn btn-outline-primary btn-sm ms-3">
+    {% trans "Add Fact" %}
+  </a>
+
+  <div class="row no-gutters" id="fact_table">
+    {% for fact in facts %}
+    <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" id="fact_{{fact.id}}">
+      <div class="count-box text-center position-relative">
+        <h1>{{ fact.number }}</h1>
+        <p><strong>{{ fact.title }}</strong></p>
+
+        <!-- Edit and Delete buttons -->
+        <div class="mt-3">
+          <a 
+            hx-get="{% url 'resume_app:fact_item_crud' fact.id %}"
+            hx-target="#modal_div"
+            hx-swap="innerHTML"
+            class="btn btn-outline-primary btn-sm me-2">
+            {% trans "Edit" %}
+          </a>
+          <a 
+            hx-delete="{% url 'resume_app:fact_item_crud' fact.id %}"
+            hx-target="#fact_{{fact.id}}"
+            hx-swap="outerHTML"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+            class="btn btn-outline-danger btn-sm">
+            {% trans "Delete" %}
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

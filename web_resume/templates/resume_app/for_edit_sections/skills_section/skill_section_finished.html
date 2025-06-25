@@ -1,0 +1,53 @@
+{% load static i18n %}
+
+<!-- ======= Skills Section ======= -->
+<section id="skills" class="skills section-bg position-relative">
+  <a 
+    hx-get="{% url 'resume_app:skill_section_start_end' 'start' %}"
+    hx-target="#skills"
+    hx-swap="outerHTML"
+    class="btn btn-info btn-sm position-absolute top-0 end-0 m-3" style="z-index: 999;">
+    <i class="bi bi-pencil-square"></i> {% trans "Edit Skills Section" %}
+  </a>
+
+  <div class="container">
+    <div class="section-title">
+      <h2>{% trans "Skills" %}</h2>
+      <p>{{ skill_header.text }}</p>
+    </div>
+
+    <div class="row skills-content">
+      <div class="col-lg-6" data-aos="fade-up">
+        {% for skill in left_column %}
+        <div class="progress">
+          <span class="skill">{{ skill.name }} <i class="val">{{ skill.level }}%</i></span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar"
+                role="progressbar"
+                aria-valuenow="{{ skill.level }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="width:{{ skill.level }}%;"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="10">
+        {% for skill in right_column %}
+        <div class="progress">
+          <span class="skill">{{ skill.name }} <i class="val">{{ skill.level }}%</i></span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar"
+                role="progressbar"
+                aria-valuenow="{{ skill.level }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="width:{{ skill.level }}%;"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

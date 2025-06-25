@@ -1,0 +1,56 @@
+{% load static i18n %}
+<!-- Follow / Unfollow Button -->
+<div id="follow_buttons_modal_{{ profile.id }}">
+    {% if user.is_authenticated and logged_profile != profile %}
+        {% if profile in logged_profile.following.all %}
+            <button
+                hx-post="{% url 'resume_app:manage_followings' 'unfollow' profile.uuid 'from_modal' %}"
+                hx-target="#follow_buttons_modal_{{ profile.id }}"
+                hx-swap="outerHTML"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="btn btn-sm btn-outline-secondary">
+                {% trans "Unfollow" %}
+            </button>
+        {% else %}
+            <button
+                hx-post="{% url 'resume_app:manage_followings' 'follow' profile.uuid 'from_modal' %}"
+                hx-target="#follow_buttons_modal_{{ profile.id }}"
+                hx-swap="outerHTML"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="btn btn-sm btn-primary">
+                {% trans "Follow" %}
+            </button>
+        {% endif %}
+    {% endif %}
+</div>
+
+<!-- Follower / Following -->
+<div id="follower_count" class="d-flex justify-content-center gap-3 mt-1 text-light small" hx-swap-oob="true">
+
+    <!-- Followers (Fun Club) -->
+    <div 
+        role="button"
+        style="text-align: center; cursor: pointer;" 
+        hx-get="{% url 'resume_app:follow_list' logged_profile.uuid 'followers' %}" 
+        hx-target="#modals" 
+        hx-trigger="click"
+        hx-swap="innerHTML"
+    >
+        <strong>{{ logged_profile.followers.count }}</strong><br>
+        <span>{% trans "Fun Club" %}</span>
+    </div>
+
+    <!-- Following (Minions) -->
+    <div 
+        role="button"
+        style="text-align: center; cursor: pointer;" 
+        hx-get="{% url 'resume_app:follow_list' logged_profile.uuid 'followings' %}" 
+        hx-target="#modals" 
+        hx-trigger="click"
+        hx-swap="innerHTML"
+    >
+        <strong>{{ logged_profile.following.count }}</strong><br>
+        <span>{% trans "Minions" %}</span>
+    </div>
+
+</div>

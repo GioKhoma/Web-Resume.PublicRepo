@@ -1,0 +1,73 @@
+{% load i18n %}
+
+<section id="One" class="wrapper style3">
+  <div class="inner">
+    <header class="align-center">
+      <p>{% trans "Detail Information of" %} '{{ vacancy.title }}' {% trans "Vacancy" %}</p>
+    </header>
+  </div>
+</section>
+
+
+<div class="vacancy-detail box">
+  <header class="align-center">
+    <h2>{{ vacancy.title }}</h2>
+  </header>
+
+  <div class="content">
+    <!-- Organization or Profile -->
+    <p>
+      <strong>{% trans "Posted by" %}:</strong>
+      {% if vacancy.organization %}
+        {{ vacancy.organization.name }}
+      {% elif vacancy.profile %}
+        {{ vacancy.profile.user.get_full_name }}
+      {% else %}
+        {% trans "Unknown" %}
+      {% endif %}
+    </p>
+
+    <!-- Description -->
+    <p>
+      <strong>{% trans "Description" %}:</strong><br>
+      {{ vacancy.description|linebreaks }}
+    </p>
+
+    <!-- Salary -->
+    {% if vacancy.salary %}
+    <p>
+      <strong>{% trans "Salary" %}:</strong> {{ vacancy.salary }}
+    </p>
+    {% endif %}
+
+    <!-- Work Arrangement & Job Type -->
+    <p>
+      <strong>{% trans "Work Arrangement" %}:</strong> {{ vacancy.get_work_arrangement_display }}<br>
+      <strong>{% trans "Job Type" %}:</strong> {{ vacancy.get_job_type_display }}
+    </p>
+
+    <!-- Category & Location -->
+    <p>
+      <strong>{% trans "Category" %}:</strong> {{ vacancy.get_category_display }}<br>
+      <strong>{% trans "Location" %}:</strong> {{ vacancy.get_location_display }}
+    </p>
+
+    <!-- Dates -->
+    <p>
+      <strong>{% trans "Deadline" %}:</strong> {{ vacancy.deadline }}<br>
+      {% if vacancy.publishing_date %}
+        <strong>{% trans "Published At" %}:</strong> {{ vacancy.publishing_date }}
+      {% endif %}
+    </p>
+
+    <!-- Status -->
+    <p>
+      <strong>{% trans "Status" %}:</strong>
+      {% if vacancy.is_active %}
+        <span class="status-active">{% trans "Active" %}</span>
+      {% else %}
+        <span class="status-inactive">{% trans "Inactive" %}</span>
+      {% endif %}
+    </p>
+  </div>
+</div>

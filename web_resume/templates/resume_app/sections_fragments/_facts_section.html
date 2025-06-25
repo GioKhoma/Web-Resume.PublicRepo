@@ -1,0 +1,43 @@
+{% load static i18n %}
+
+<section id="facts" class="facts position-relative">
+  {% if profile.uuid == request.user.profile.uuid %}
+  <a 
+    hx-get="{% url 'resume_app:fact_section_start_editing' 'start' %}"
+    hx-target="#facts"
+    hx-swap="outerHTML"
+    class="btn btn-info btn-sm position-absolute top-0 end-0 m-3 owner-only" style="z-index: 999;">
+    <i class="bi bi-pencil-square"></i> {% trans "Edit Facts Section" %}
+  </a>
+  {% endif %}
+
+  <div class="container" id="fact_about_text">
+    <div class="section-title">
+      <h2>{% trans "Facts" %}</h2>
+      <p>{{ fact_text.about_facts }}</p>
+    </div>
+
+    <div class="row no-gutters">
+      {% if facts %}
+        {% for fact in facts %}
+        <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
+          <div class="count-box">
+            <i class="bi bi-bar-chart-line"></i>
+            <span data-purecounter-start="0" data-purecounter-end="{{ fact.number }}" data-purecounter-duration="1" class="purecounter"></span>
+            <p><strong>{{ fact.title }}</strong></p>
+          </div>
+        </div>
+        {% endfor %}
+
+      {% else %}
+      <p>{% trans "You can have 4 objects like this:" %}</p>
+        <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
+          <div class="count-box">
+            <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
+            <p><strong>{% trans "Projects" %}</strong></p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

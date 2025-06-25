@@ -1,0 +1,54 @@
+{% load static i18n %}
+
+<div class="modal fade" id="addFactModal" tabindex="-1" aria-labelledby="addFactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addFactModalLabel">{% trans "Add New Fact" %}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+
+      {% if action == "create" %}
+      <form 
+        hx-post="{% url 'resume_app:fact_item_crud' %}"
+        hx-target="#fact_table"
+        hx-swap="beforeend"
+      >
+      {% else %}
+      <form 
+        hx-post="{% url 'resume_app:fact_item_crud' fact.id %}"
+        hx-target="#fact_{{fact.id}}"
+        hx-swap="outerHTML"
+      >
+      {% endif %}
+
+        {% csrf_token %}
+        <div class="modal-body">
+          {{ form.title.label_tag }}
+          {{ form.title }}
+          {{ form.number.label_tag }}
+          {{ form.number }}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+          <button type="submit" class="btn btn-primary btn-sm">{% trans "Submit" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  var modal = new bootstrap.Modal(document.getElementById('addFactModal'));
+  modal.show();
+
+  document.body.addEventListener('htmx:afterSwap', function (event) {
+    if (event.detail.target.id === "fact_table" || event.detail.target.id === "fact_{{fact.id}}") {
+      var modalEl = document.getElementById('addFactModal');
+      var modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) {
+        modalInstance.hide();
+      }
+    }
+  });
+</script>

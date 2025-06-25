@@ -1,0 +1,476 @@
+{% extends 'landing_page/base.html' %}
+{% load static i18n %}
+{% load static %}
+{% block title %}WebResume{% endblock %}
+
+{% block content %}
+
+<style>
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 455px) {
+    #header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    #header .logo {
+      font-size: 1.2rem;
+      max-width: 80%;
+      word-break: break-word;
+    }
+
+    #header a[href="#menu"] {
+      margin-left: auto;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      text-align: right;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* ================== */
+  /* UPDATED BANNER TEXT */
+  /* ================== */
+  .banner article .inner header {
+    padding: 30px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    max-width: 1200px;
+  }
+
+  /* Updated paragraph sizes */
+  .banner article .inner header p {
+    font-size: 1.6rem; /* Slightly larger (was 2rem) */
+    line-height: 1.5;
+    margin: 0 auto 25px;
+    max-width: 1000px;
+    font-weight: 300;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  }
+
+  /* Section One paragraphs */
+  .box .content p,
+  .box .content header p {
+    font-size: 1.4rem; /* Slightly larger than before */
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  /* Testimonial text */
+  blockquote {
+    font-size: 1.3rem; /* Increased from likely 1.1rem */
+  }
+
+  .banner article .inner header h2 {
+    font-size: 4rem; /* Slightly reduced from 5rem */
+    line-height: 1.1;
+    margin: 0 0 15px 0;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+  }
+
+  /* Special treatment for last 2 articles */
+  .banner article:nth-last-child(-n+2) .inner header p {
+    font-size: 1.5rem; /* Slightly reduced from 1.8rem */
+    max-width: 900px;
+  }
+
+  .banner article:nth-last-child(-n+2) .inner header h2 {
+    font-size: 3.8rem; /* Reduced from 4.5rem */
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 1600px) {
+    .banner article .inner header p {
+      font-size: 1.5rem;
+    }
+    .banner article .inner header h2 {
+      font-size: 3.8rem;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .banner article .inner header p {
+      font-size: 1.4rem;
+      max-width: 800px;
+    }
+    .banner article .inner header h2 {
+      font-size: 3.2rem;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .banner article .inner header {
+      padding: 20px;
+    }
+    .banner article .inner header p {
+      font-size: 1.3rem;
+      max-width: 700px;
+    }
+    .box .content p,
+    .box .content header p {
+      font-size: 1.2rem;
+    }
+    .banner article .inner header h2 {
+      font-size: 2.8rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .banner article .inner header p {
+      font-size: 1.2rem;
+      max-width: 90%;
+      margin-bottom: 15px;
+    }
+    .banner article .inner header h2 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+    blockquote {
+      font-size: 1.1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .banner article .inner header p {
+      font-size: 1.1rem;
+    }
+    .banner article .inner header h2 {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+
+<!-- Banner -->
+<section class="banner full">
+    <article>
+        <img src="{% static 'landing_page/images/slide02.jpg' %}" alt="">
+        
+        <div class="inner">
+            <header>
+                <p>{% trans "Create and customize your online resume with your unique link" %}</p>
+                <h2>{% trans "Build Your WebResume" %}</h2>
+            </header>
+        </div>
+    </article>
+
+    <article>
+        <img src="{% static 'landing_page/images/slide04.jpg' %}" alt="">
+        <div class="inner">
+            <header>
+                <p>{% trans "Forget PDF files — share your profile directly with HR and recruiters" %}</p>
+                <h2>{% trans "Share Your Story" %}</h2>
+            </header>
+        </div>
+    </article>
+
+    <article>
+        <img src="{% static 'landing_page/images/slide03.jpg' %}" alt="">
+        <div class="inner">
+            <header>
+                <p>{% trans "Receive testimonials from others and control their visibility" %}</p>
+                <h2>{% trans "Build Credibility" %}</h2>
+            </header>
+        </div>
+    </article>
+
+    <article>
+        <img src="{% static 'landing_page/images/slide01.jpg' %}" alt="">
+        <div class="inner">
+            <header>
+                <p>{% trans "Follow other users, explore profiles, and grow your network" %}</p>
+                <h2>{% trans "Connect & Discover" %}</h2>
+            </header>
+        </div>
+    </article>
+
+    <article>
+        <img src="{% static 'landing_page/images/slide05.jpg' %}" alt="">
+        <div class="inner">
+            <header>
+                <p>{% trans "Explore job openings or let companies find you by marking your profile as open to work" %}</p>
+                <h2>{% trans "Opportunities Await" %}</h2>
+            </header>
+        </div>
+    </article>
+</section>
+
+<!-- One -->
+<section id="one" class="wrapper style2">
+  <div class="inner">
+    <div class="grid-style">
+
+      <div>
+        <div class="box">
+          <div class="image fit"></div>
+          <div class="content">
+            <header class="align-center">
+              <p>{% trans "Your Professional Brand" %}</p>
+              <h2>{% trans "Custom Resume Editor" %}</h2>
+            </header>
+            <p>{% trans "Create sections like About, Skills, Services, and Contact with complete control over visibility and layout." %}</p>
+            <footer class="align-center"><a href="{% url 'users:custom_auth' %}" class="button alt">{% trans "Start Building" %}</a></footer>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="box">
+          <div class="image fit"></div>
+          <div class="content">
+            <header class="align-center">
+              <p>{% trans "More Than a Resume" %}</p>
+              <h2>{% trans "Social Profile & Feed" %}</h2>
+            </header>
+            <p>{% trans "Follow other professionals, see who viewed your profile, and discover talent through our searchable feed." %}</p>
+            <footer class="align-center"><a href="{% url 'feed_app:profiles_feed' %}" class="button alt">{% trans "Explore Profiles" %}</a></footer>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Two -->
+<section id="two" class="wrapper style3">
+  <div class="inner">
+    <header class="align-center">
+      <p>{% trans "What people are saying about WebResume" %}</p>
+      <h2>{% trans "Testimonials" %}</h2>
+    </header>
+    <div class="align-center" style="max-width: 800px; margin: auto;">
+      <blockquote>
+        {% trans "WebResume helped me land 3 interviews in one week — no more sending PDFs!" %}<br>
+        <strong>- {% trans "Elene G., Frontend Developer" %}</strong>
+      </blockquote>
+      <blockquote>
+        {% trans "I found my next hire just by searching the profiles feed. Super easy!" %}<br>
+        <strong>- {% trans "Nika M., Startup Founder" %}</strong>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile-gallery-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+  }
+  
+  .profile-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .profile-card {
+    width: 23%; /* Adjust based on your preference */
+    min-width: 250px;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  
+  .profile-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  }
+  
+  .profile-image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .profile-card:hover .profile-image {
+    transform: scale(1.05);
+  }
+  
+  .profile-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .profile-card:hover .profile-overlay {
+    opacity: 1;
+  }
+  
+  .profile-info {
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+  
+  .profile-card:hover .profile-info {
+    transform: translateY(0);
+  }
+  
+  .profile-info h3 {
+    color: white;
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+  }
+  
+  .specialization {
+    color: rgba(255,255,255,0.9);
+    margin: 0 0 15px 0;
+    font-size: 0.9rem;
+  }
+  
+  .view-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    width: max-content;
+  }
+  
+  .view-btn:hover {
+    background: #f8f9fa;
+    transform: translateX(5px);
+  }
+  .profile-name-top {
+    position: absolute;
+    top: 15px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    z-index: 2;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .profile-card:hover .profile-name-top {
+    opacity: 0;
+  }
+
+  .profile-name-hover {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+
+  @media (max-width: 1200px) {
+    .profile-card {
+      width: 30%;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .profile-card {
+      width: 45%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .profile-card {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto 20px;
+    }
+  }
+</style>
+
+<!-- Three -->
+<section id="three" class="wrapper style2">
+  <div class="inner">
+    <header class="align-center">
+      <p class="special">{% trans "Explore what you can build with WebResume" %}</p>
+      <h2>{% trans "Live Resume Examples" %}</h2>
+    </header>
+    <div class="profile-gallery-container">
+      <div class="profile-gallery">
+        {% for profile in demo_profiles %}
+        <div class="profile-card">
+          <div class="profile-image-container">
+            <div class="profile-name-top">
+              {{ profile.full_name }}
+            </div>
+
+            {% if profile.profile_photo %}
+              <img src="{{ profile.profile_photo.url }}" alt="{{ profile.full_name }}" class="profile-image">
+            {% else %}
+              <img src="{% static 'images/img/default_img.jpg' %}" alt="{{ profile.full_name }}" class="profile-image">
+            {% endif %}
+
+            <div class="profile-overlay">
+              <div class="profile-info">
+                <h3 style="color: rgba(255,255,255,0.9);">{{ profile.full_name }}</h3>
+                <p class="specialization">{{ profile.specialization }}</p>
+                <a href="{% url 'resume_app:public_resume_view' profile.uuid %}" class="view-btn">
+                  {% trans "View Resume" %} <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+ 
+<!-- <footer id="footer">
+    <div class="container">
+        <ul class="icons">
+            <li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
+            <li><a href="#" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
+            <li><a href="#" class="icon fa-instagram"><span class="label">Instagram</span></a></li>
+            <li><a href="#" class="icon fa-envelope-o"><span class="label">Email</span></a></li>
+        </ul>
+    </div>
+</footer> -->
+
+<div class="copyright">
+  &copy; 2025 Web Resume by <strong><a href="{% url 'resume_app:public_resume_view' 'bd446267-f65e-4b26-b164-a7207e2bb988' %}">Giorgi Khomasuridze</a></strong>
+</div>
+
+{% endblock %}

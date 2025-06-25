@@ -1,0 +1,11 @@
+{% load static i18n %}
+<div class="d-flex justify-content-between align-items-center" id="fact_about_text">
+  <p class="mb-0">{{ text.about_facts }}</p>
+  <a 
+    hx-get="{% url 'resume_app:fact_desc_edit' %}"
+    hx-target="#fact_about_text"
+    hx-swap="outerHTML"
+    class="btn btn-outline-primary btn-sm ms-3">
+    {% trans "Edit Description" %}
+  </a>
+</div>

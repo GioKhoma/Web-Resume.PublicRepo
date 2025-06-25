@@ -1,0 +1,27 @@
+{% load i18n %}
+
+<div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" id="fact_{{fact.id}}">
+  <div class="count-box text-center position-relative">
+    <h1>{{ fact.number }}</h1>
+    <p><strong>{{ fact.title }}</strong></p>
+
+    <!-- Edit and Delete buttons -->
+    <div class="mt-3">
+      <a 
+        hx-get="{% url 'resume_app:fact_item_crud' fact.id %}"
+        hx-target="#fact_{{fact.id}}"
+        hx-swap="outerHTML"
+        class="btn btn-outline-primary btn-sm me-2">
+        {% trans "Edit" %}
+      </a>
+      <a 
+        hx-delete="{% url 'resume_app:fact_item_crud' fact.id %}"
+        hx-target="#fact_{{fact.id}}"
+        hx-swap="outerHTML"
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        class="btn btn-outline-danger btn-sm">
+        {% trans "Delete" %}
+      </a>
+    </div>
+  </div>
+</div>
